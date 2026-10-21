@@ -1,0 +1,22 @@
+{
+  "usable_samples": 32,
+  "overall": {
+    "Match": 18,
+    "Mismatch": 8,
+    "Partial": 4,
+    "Inconclusive": 2
+  },
+  "by_run": {
+    "2026-02-24": {
+      "Match": 13,
+      "Mismatch": 3,
+      "Partial": 2
+    },
+    "2026-07-02": {
+      "Match": 5,
+      "Mismatch": 5,
+      "Inconclusive": 2,
+      "Partial": 2
+    }
+  }
+}
