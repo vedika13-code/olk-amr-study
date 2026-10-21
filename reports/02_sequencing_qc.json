@@ -1,0 +1,27 @@
+{
+  "report_files": 39,
+  "by_run_date": {
+    "2026-02-24": {
+      "pass": 18,
+      "fail": 0,
+      "duplicate": 0
+    },
+    "2026-07-02": {
+      "pass": 14,
+      "fail": 6,
+      "duplicate": 1
+    }
+  },
+  "usable": 32,
+  "failed": [
+    "C19",
+    "C21",
+    "C22",
+    "C31",
+    "C32",
+    "C44"
+  ],
+  "duplicates": {
+    "C28": "C25"
+  }
+}
