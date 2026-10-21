@@ -1,0 +1,39 @@
+raw_header,drug,drug_class,count_in_resistance,note
+Tax OP,Optochin,Identification test,no,Taxo P (optochin) disc; separates S. pneumoniae from viridans streptococci; not an antibiotic
+Cefpodoxime,Cefpodoxime,Cephalosporins (3rd gen),yes,
+Cefotaxime,Cefotaxime,Cephalosporins (3rd gen),yes,
+Ceftazidime,Ceftazidime,Cephalosporins (3rd gen),yes,appears twice (GN panel and Pseudomonas panel)
+Gentamicin,Gentamicin,Aminoglycosides,yes,
+Augmentin,Amoxicillin-clavulanate,Beta-lactam/beta-lactamase inhibitor,yes,same drug as A/clav
+A/clav,Amoxicillin-clavulanate,Beta-lactam/beta-lactamase inhibitor,yes,same drug as Augmentin
+Cotrimoxazole,Trimethoprim-sulfamethoxazole,Folate pathway inhibitors,yes,
+Chloramphenicol,Chloramphenicol,Phenicols,yes,appears three times (GN / Strep / Staph panels)
+Amikacin,Amikacin,Aminoglycosides,yes,
+Pipracillin / Tazobactum,Piperacillin-tazobactam,Beta-lactam/beta-lactamase inhibitor,yes,
+Levofloxacin,Levofloxacin,Fluoroquinolones,yes,
+Cipro,Ciprofloxacin,Fluoroquinolones,yes,
+Minocycline,Minocycline,Tetracyclines,yes,
+tetracycline,Tetracycline,Tetracyclines,yes,
+Tigecycline,Tigecycline,Glycylcyclines,yes,
+Ertapenem,Ertapenem,Carbapenems,yes,
+Imepenem,Imipenem,Carbapenems,yes,spelled Imepenem / lmipenem in the sheet
+lmipenem,Imipenem,Carbapenems,yes,spelled Imepenem / lmipenem in the sheet
+Meropenem,Meropenem,Carbapenems,yes,appears twice
+Penicillin,Penicillin,Penicillins,yes,appears twice
+Ampicillin,Ampicillin,Penicillins,yes,
+Erythromycin,Erythromycin,Macrolides,yes,appears twice
+Azithro,Azithromycin,Macrolides,yes,
+Clindamycin,Clindamycin,Lincosamides,yes,same drug as Clinda
+Clinda,Clindamycin,Lincosamides,yes,same drug as Clindamycin
+Tobramycin,Tobramycin,Aminoglycosides,yes,
+Netilmycin,Netilmicin,Aminoglycosides,yes,
+Cefeparazone/ Sulbactum,Cefoperazone-sulbactam,Beta-lactam/beta-lactamase inhibitor,yes,
+Cefepime,Cefepime,Cephalosporins (4th gen),yes,
+cefepime + enmetazobactam,Cefepime-enmetazobactam,Beta-lactam/beta-lactamase inhibitor,yes,
+Aztreonam,Aztreonam,Monobactams,yes,
+Vancomycin,Vancomycin,Glycopeptides,yes,
+Teicopanin,Teicoplanin,Glycopeptides,yes,
+linezolid,Linezolid,Oxazolidinones,yes,
+Cefoxitin,Cefoxitin,Cephamycins,yes,in Staphylococcus a cefoxitin R result is the MRSA/MRCoNS screen
+Hi,High-level gentamicin (HLG),Aminoglycosides (high-level screen),no,Enterococcus synergy screen; sub-header reads HLG; reported separately
+G,Unlabelled column G,Unknown,no,meaning not stated in the sheet; excluded until confirmed

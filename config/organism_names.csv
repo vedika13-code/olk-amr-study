@@ -1,0 +1,34 @@
+pattern,organism,genus,gram,group,kind
+e. cloacae,Enterobacter cloacae + Streptococcus dysgalactiae (mixed),Mixed,Mixed,Mixed,bacterium_mixed
+strept.*mitis|s\.? ?mitis|strept.*oralis,Streptococcus mitis/oralis,Streptococcus,Gram-positive,Oral commensal,bacterium
+parasanguinis,Streptococcus parasanguinis,Streptococcus,Gram-positive,Oral commensal,bacterium
+anginosus,Streptococcus anginosus,Streptococcus,Gram-positive,Oral commensal,bacterium
+alpha,Viridans (alpha-haemolytic) Streptococcus,Streptococcus,Gram-positive,Oral commensal,bacterium
+aerug,Pseudomonas aeruginosa,Pseudomonas,Gram-negative,Non-oral,bacterium
+flurescen|fluorescen,Pseudomonas fluorescens,Pseudomonas,Gram-negative,Non-oral,bacterium
+fragi,Pseudomonas fragi,Pseudomonas,Gram-negative,Non-oral,bacterium
+baumanii|baumannii,Acinetobacter baumannii,Acinetobacter,Gram-negative,Non-oral,bacterium
+acinet|acenit,Acinetobacter sp.,Acinetobacter,Gram-negative,Non-oral,bacterium
+neisseria,Neisseria flava/perflava/subflava,Neisseria,Gram-negative,Oral commensal,bacterium
+moraxella,Moraxella osloensis,Moraxella,Gram-negative,Non-oral,bacterium
+^cons$,Coagulase-negative Staphylococcus,Staphylococcus,Gram-positive,Non-oral,bacterium
+aureus,Staphylococcus aureus,Staphylococcus,Gram-positive,Non-oral,bacterium
+enterococcus,Enterococcus sp.,Enterococcus,Gram-positive,Non-oral,bacterium
+klebsiella aerogenes,Klebsiella aerogenes,Klebsiella,Gram-negative,Non-oral,bacterium
+klebsiella,Klebsiella sp.,Klebsiella,Gram-negative,Non-oral,bacterium
+kobei,Enterobacter kobei,Enterobacter,Gram-negative,Non-oral,bacterium
+enterobacter,Enterobacter sp.,Enterobacter,Gram-negative,Non-oral,bacterium
+citrobacter,Citrobacter freundii,Citrobacter,Gram-negative,Non-oral,bacterium
+e\.? ?coli,Escherichia coli,Escherichia,Gram-negative,Non-oral,bacterium
+morganella,Morganella morganii,Morganella,Gram-negative,Non-oral,bacterium
+proteus,Proteus vulgaris,Proteus,Gram-negative,Non-oral,bacterium
+^nfgnb$,Non-fermenting Gram-negative bacillus (unidentified),Unidentified,Gram-negative,Non-oral,bacterium
+^gnb$,Gram-negative bacillus (unidentified),Unidentified,Gram-negative,Unknown,bacterium
+parvimonas,Parvimonas micra,Parvimonas,Gram-positive,Oral commensal (anaerobe),bacterium
+candida albicans,Candida albicans,Candida,Fungus,Fungus,fungus
+candida tropicalis,Candida tropicalis,Candida,Fungus,Fungus,fungus
+yeast,Yeast (unidentified),Unidentified yeast,Fungus,Fungus,fungus
+species names has to enter,Unidentified (placeholder in sheet),Unidentified,Unknown,Unknown,bacterium
+no growth,No growth,,,,no_growth
+no ast,(annotation) no AST performed on previous isolate,,,,note_no_ast
+d zone,(annotation) D-test positive on previous isolate,,,,note_dtest
