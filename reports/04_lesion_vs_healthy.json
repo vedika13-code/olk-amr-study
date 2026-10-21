@@ -1,0 +1,78 @@
+{
+  "lesion_samples": 32,
+  "healthy_samples": 176,
+  "shannon": {
+    "lesion": {
+      "median": 1.51,
+      "q1": 1.0,
+      "q3": 1.95,
+      "n": 32
+    },
+    "healthy": {
+      "median": 1.79,
+      "q1": 1.37,
+      "q3": 2.19,
+      "n": 176
+    },
+    "mann_whitney_p": 0.081
+  },
+  "richness": {
+    "lesion": {
+      "median": 24.5,
+      "q1": 15.96,
+      "q3": 32.75,
+      "n": 32
+    },
+    "healthy": {
+      "median": 20.5,
+      "q1": 14.0,
+      "q3": 27.75,
+      "n": 176
+    },
+    "mann_whitney_p": 0.051
+  },
+  "genera": {
+    "Pseudomonas": {
+      "healthy_mean_pct": 3.6,
+      "healthy_n_over_1pct": 19,
+      "lesion_mean_pct": 10.1,
+      "lesion_n_over_1pct": 4
+    },
+    "Klebsiella": {
+      "healthy_mean_pct": 6.2,
+      "healthy_n_over_1pct": 42,
+      "lesion_mean_pct": 0.5,
+      "lesion_n_over_1pct": 2
+    },
+    "Enterobacter": {
+      "healthy_mean_pct": 3.3,
+      "healthy_n_over_1pct": 27,
+      "lesion_mean_pct": 0.1,
+      "lesion_n_over_1pct": 2
+    },
+    "Escherichia": {
+      "healthy_mean_pct": 1.8,
+      "healthy_n_over_1pct": 14,
+      "lesion_mean_pct": 2.7,
+      "lesion_n_over_1pct": 4
+    },
+    "Acinetobacter": {
+      "healthy_mean_pct": 8.1,
+      "healthy_n_over_1pct": 52,
+      "lesion_mean_pct": 0.0,
+      "lesion_n_over_1pct": 0
+    },
+    "Staphylococcus": {
+      "healthy_mean_pct": 9.9,
+      "healthy_n_over_1pct": 63,
+      "lesion_mean_pct": 4.6,
+      "lesion_n_over_1pct": 4
+    },
+    "Streptococcus": {
+      "healthy_mean_pct": 16.5,
+      "healthy_n_over_1pct": 154,
+      "lesion_mean_pct": 32.7,
+      "lesion_n_over_1pct": 28
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "samples_with_composition": 176,
+  "samples_with_alpha": 176,
+  "genera_reported": 41,
+  "composition_sum_min": 1.0,
+  "composition_sum_max": 1.0,
+  "alpha_metrics": [
+    "ASV|Inverse Simpson",
+    "ASV|Richness",
+    "ASV|Shannon",
+    "Genus|Inverse Simpson",
+    "Genus|Richness",
+    "Genus|Shannon",
+    "Species|Inverse Simpson",
+    "Species|Richness",
+    "Species|Shannon"
+  ]
+}
