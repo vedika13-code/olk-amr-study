@@ -165,4 +165,61 @@ Pipeline Steps 3a and 6.
 - Meaning of column `G` (11 entries) to confirm with the microbiology lab.
 - The 5 unlabelled isolates and the 1 mixed-label isolate are excluded from organism-specific resistance tables, but kept in patient-level resistance burden.
 
-**Next:** Step 6a — AMR features per isolate and patient (MDR flag per Magiorakos 2012, excluding intrinsic resistance; resistance burden; class-resistance profile).
+
+---
+
+## Step 6a — AMR features per isolate and patient (2026-10-22) → `src/06_amr_features.py`
+
+**Method**
+- Expected (intrinsic) resistance removed before counting, using **EUCAST Expected Resistant Phenotypes v1.2 (January 2023)**, Tables 1–4, read from the official PDF (`config/expected_resistance.csv`, rule numbers cited per row). Genus-level IDs take the rule of their reference complex (e.g. *Enterobacter* sp. → *E. cloacae* complex); *Enterococcus* sp. takes only rules common to *E. faecalis* and *E. faecium*.
+- Non-susceptible (NS) = R or I. Categories approximate Magiorakos et al. 2012, with 3rd/4th-generation cephalosporins merged into "extended-spectrum cephalosporins".
+- **MDR** = NS in ≥ 3 categories; *S. aureus* with cefoxitin R (MRSA) is MDR by definition; "not assessable" if fewer than 3 categories were tested.
+- **Resistance burden** = NS agents ÷ tested agents, per isolate; per patient, pooled across isolates.
+- Isolates with no organism name (unlabelled) or a two-organism label get no organism-specific exclusions and are flagged "organism uncertain".
+- Antibiogram record 3 (merged clinical 3 + 4) is split by organism: *Streptococcus* → clinical 3, others → clinical 4.
+
+**Results** (`reports/06_amr_features.json`)
+
+| Measure | All isolates | Identified organisms only |
+|---|---|---|
+| Bacterial isolates with results | 76 | 72 |
+| MDR assessable | 70 | 66 |
+| **MDR** | **6 (8.6%)** | **4 (6.1%)** |
+| Expected-R results removed | 19 | |
+| Isolate burden, median [IQR] | 0.00 [0.00–0.16]; 48 isolates with zero NS | |
+
+- MDR isolates (identified): methicillin-resistant coagulase-negative *Staphylococcus*, MRSA, *E. coli*, *Morganella morganii*. The two uncertain MDR isolates are one unlabelled isolate (record 3, assigned to clinical 4) and the two-organism isolate (record 1). The latter reaches MDR only through an erythromycin R that would be expected resistance for *Enterobacter*, so it is likely not MDR.
+- No MDR among 13 assessable *P. aeruginosa* isolates or 22 assessable oral streptococci.
+
+**Gram-negative resistance by category** (expected resistance removed)
+
+| Category | Tests | % NS |
+|---|---|---|
+| Extended-spectrum cephalosporins | 76 | 40.8 |
+| Monobactams (aztreonam) | 13 | 23.1 |
+| Phenicols | 18 | 16.7 |
+| Tetracyclines | 17 | 5.9 |
+| Fluoroquinolones | 36 | 5.6 |
+| Folate pathway inhibitors | 21 | 4.8 |
+| Beta-lactam/beta-lactamase inhibitors | 65 | 3.1 |
+| Aminoglycosides | 64 | 0.0 |
+| Carbapenems | 64 | 0.0 |
+
+- **Main signal:** 15 of 17 Enterobacterales isolates are NS to cefotaxime and/or ceftazidime, while all 9 tested on cefepime are S and all Gram-negative carbapenem results are S (62/62). This pattern fits AmpC (chromosomal in *Enterobacter*, *Citrobacter*, *K. aerogenes*, *Morganella*) or ESBL production; it cannot be confirmed without phenotypic ESBL/AmpC tests.
+- Gram-positive categories have ≤ 6 tests each except glycopeptides (31), phenicols (28) and extended-spectrum cephalosporins (28, all S); percentages on ≤ 6 tests are not interpretable.
+
+**Patient level**
+
+| | Patient units* | MDR assessable | Any MDR | Any MDR, identified only |
+|---|---|---|---|---|
+| All antibiogram records with results | 53 | 48 | 6 (12.5%) | 4 (8.3%) |
+| Linked to clinical sheet | 16 | | 3 | 1 |
+
+\*52 records with results; record 3 counts as two units after the split. Clinical 6 and 10 have no susceptibility results.
+
+**Data-quality findings**
+- **9 S results on expected-R pairs**: *S. mitis/oralis* with amikacin, tobramycin, aztreonam and ceftazidime; *P. aeruginosa* with vancomycin, cefotaxime, tetracycline and minocycline; *M. morganii* with amoxicillin-clavulanate. Gram-negative drugs on a streptococcus row and vancomycin on a *Pseudomonas* row suggest some results were entered against the wrong isolate. To raise with the microbiology lab.
+
+**Decisions**
+- **MDR is too rare for Part C** (1 certain MDR patient among 16 linked) → Part C uses resistance burden and extended-spectrum cephalosporin NS instead. 7 of the 16 linked patients have any NS result (median pooled burden 0.00, IQR 0.00–0.14).
+- Part A reports MDR both ways (all isolates and identified only).
