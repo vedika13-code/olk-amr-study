@@ -1,0 +1,82 @@
+applies_to,drug,eucast_rule,note
+# Source: EUCAST Expected Resistant Phenotypes v1.2 (January 2023). Only drugs tested in this study are listed.,,,
+# applies_to = organism (as in organism_names.csv) or a group tag: ENTEROBACTERALES / NONFERMENTER / OTHER_GN / GRAM_POSITIVE,,,
+ENTEROBACTERALES,Penicillin,Table 1 header,benzylpenicillin
+ENTEROBACTERALES,Vancomycin,Table 1 header,glycopeptides
+ENTEROBACTERALES,Teicoplanin,Table 1 header,glycopeptides
+ENTEROBACTERALES,Erythromycin,Table 1 header,macrolides (with some exceptions)
+ENTEROBACTERALES,Azithromycin,Table 1 header,macrolides (with some exceptions; azithromycin used for typhoid)
+ENTEROBACTERALES,Clindamycin,Table 1 header,lincosamides
+ENTEROBACTERALES,Linezolid,Table 1 header,oxazolidinones
+Citrobacter freundii,Ampicillin,1.2,
+Citrobacter freundii,Amoxicillin-clavulanate,1.2,
+Citrobacter freundii,Cefoxitin,1.2,chromosomal AmpC
+Enterobacter sp.,Ampicillin,1.3,Enterobacter cloacae complex rule applied to genus-level IDs
+Enterobacter sp.,Amoxicillin-clavulanate,1.3,
+Enterobacter sp.,Cefoxitin,1.3,chromosomal AmpC
+Enterobacter kobei,Ampicillin,1.3,E. kobei is in the E. cloacae complex
+Enterobacter kobei,Amoxicillin-clavulanate,1.3,
+Enterobacter kobei,Cefoxitin,1.3,
+Klebsiella aerogenes,Ampicillin,1.6,
+Klebsiella aerogenes,Amoxicillin-clavulanate,1.6,
+Klebsiella aerogenes,Cefoxitin,1.6,
+Klebsiella sp.,Ampicillin,1.7,K. pneumoniae complex rule applied to genus-level IDs
+Morganella morganii,Ampicillin,1.10,
+Morganella morganii,Amoxicillin-clavulanate,1.10,
+Morganella morganii,Tetracycline,1.10,tetracyclines
+Morganella morganii,Minocycline,1.10,tetracyclines
+Proteus vulgaris,Ampicillin,1.14,
+Proteus vulgaris,Tetracycline,1.14,tetracyclines
+Proteus vulgaris,Minocycline,1.14,tetracyclines
+NONFERMENTER,Penicillin,Table 2 header,
+NONFERMENTER,Cefoxitin,Table 2 header,first- and second-generation cephalosporins
+NONFERMENTER,Vancomycin,Table 2 header,
+NONFERMENTER,Teicoplanin,Table 2 header,
+NONFERMENTER,Erythromycin,Table 2 header,
+NONFERMENTER,Azithromycin,Table 2 header,
+NONFERMENTER,Clindamycin,Table 2 header,
+NONFERMENTER,Linezolid,Table 2 header,
+Pseudomonas aeruginosa,Ampicillin,2.7,
+Pseudomonas aeruginosa,Amoxicillin-clavulanate,2.7,
+Pseudomonas aeruginosa,Cefotaxime,2.7,
+Pseudomonas aeruginosa,Ertapenem,2.7,
+Pseudomonas aeruginosa,Chloramphenicol,2.7,
+Pseudomonas aeruginosa,Tetracycline,2.7,tetracyclines
+Pseudomonas aeruginosa,Minocycline,2.7,tetracyclines
+Pseudomonas aeruginosa,Tigecycline,2.7,
+Acinetobacter baumannii,Ampicillin,2.1,
+Acinetobacter baumannii,Amoxicillin-clavulanate,2.1,
+Acinetobacter baumannii,Cefotaxime,2.1,
+Acinetobacter baumannii,Aztreonam,2.1,
+Acinetobacter baumannii,Ertapenem,2.1,
+Acinetobacter baumannii,Tetracycline,2.1,footnote 2: tetracycline and doxycycline only; minocycline and tigecycline not excluded
+Acinetobacter sp.,Ampicillin,2.1,A. baumannii complex rule applied to genus-level IDs
+Acinetobacter sp.,Amoxicillin-clavulanate,2.1,
+Acinetobacter sp.,Cefotaxime,2.1,
+Acinetobacter sp.,Aztreonam,2.1,
+Acinetobacter sp.,Ertapenem,2.1,
+Acinetobacter sp.,Tetracycline,2.1,
+OTHER_GN,Vancomycin,Table 3 header,Neisseria / Moraxella
+OTHER_GN,Teicoplanin,Table 3 header,
+OTHER_GN,Clindamycin,Table 3 header,
+OTHER_GN,Linezolid,Table 3 header,
+GRAM_POSITIVE,Aztreonam,Table 4 header,
+Coagulase-negative Staphylococcus,Ceftazidime,4.5,
+Staphylococcus aureus,Ceftazidime,4.5,
+STREPTOCOCCUS,Ceftazidime,4.6,
+STREPTOCOCCUS,Gentamicin,4.6,low-level aminoglycoside resistance
+STREPTOCOCCUS,Amikacin,4.6,low-level aminoglycoside resistance
+STREPTOCOCCUS,Tobramycin,4.6,low-level aminoglycoside resistance
+STREPTOCOCCUS,Netilmicin,4.6,low-level aminoglycoside resistance
+Enterococcus sp.,Ceftazidime,4.7/4.9,species unknown: rules common to E. faecalis and E. faecium only
+Enterococcus sp.,Cefpodoxime,4.7/4.9,cephalosporins
+Enterococcus sp.,Cefotaxime,4.7/4.9,cephalosporins
+Enterococcus sp.,Cefepime,4.7/4.9,cephalosporins
+Enterococcus sp.,Cefoxitin,4.7/4.9,cephalosporins
+Enterococcus sp.,Gentamicin,4.7/4.9,low-level; the HLG screen is reported separately
+Enterococcus sp.,Amikacin,4.7/4.9,low-level
+Enterococcus sp.,Tobramycin,4.7/4.9,low-level
+Enterococcus sp.,Netilmicin,4.7/4.9,low-level
+Enterococcus sp.,Erythromycin,4.7/4.9,macrolides
+Enterococcus sp.,Azithromycin,4.7/4.9,macrolides
+Enterococcus sp.,Trimethoprim-sulfamethoxazole,4.7/4.9,sulfonamides

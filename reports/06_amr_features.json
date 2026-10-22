@@ -1,0 +1,327 @@
+{
+  "isolates_with_results": 76,
+  "isolates_organism_uncertain": 4,
+  "expected_r_results_removed": 19,
+  "unexpected_S_on_expected_R_pairs": 9,
+  "mdr": {
+    "assessable": 70,
+    "yes": 6,
+    "pct": 8.6,
+    "not_assessable": 6
+  },
+  "mdr_identified_only": {
+    "assessable": 66,
+    "yes": 4,
+    "pct": 6.1
+  },
+  "mrsa": 1,
+  "methicillin_resistant_cons": 1,
+  "burden_isolate": {
+    "median": 0.0,
+    "q1": 0.0,
+    "q3": 0.157,
+    "isolates_burden_zero": 48
+  },
+  "mdr_by_group": {
+    "": {
+      "assessable": 3,
+      "mdr": 1
+    },
+    "Mixed": {
+      "assessable": 1,
+      "mdr": 1
+    },
+    "Non-oral": {
+      "assessable": 41,
+      "mdr": 4
+    },
+    "Oral commensal": {
+      "assessable": 24,
+      "mdr": 0
+    },
+    "Unknown": {
+      "assessable": 1,
+      "mdr": 0
+    }
+  },
+  "by_organism": {
+    "Acinetobacter baumannii": {
+      "isolates": 1,
+      "mdr_assessable": 1,
+      "mdr": 0,
+      "median_burden": 0.0
+    },
+    "Citrobacter freundii": {
+      "isolates": 2,
+      "mdr_assessable": 2,
+      "mdr": 0,
+      "median_burden": 0.16
+    },
+    "Coagulase-negative Staphylococcus": {
+      "isolates": 2,
+      "mdr_assessable": 2,
+      "mdr": 1,
+      "median_burden": 0.28
+    },
+    "Enterobacter kobei": {
+      "isolates": 1,
+      "mdr_assessable": 1,
+      "mdr": 0,
+      "median_burden": 0.14
+    },
+    "Enterobacter sp.": {
+      "isolates": 5,
+      "mdr_assessable": 5,
+      "mdr": 0,
+      "median_burden": 0.2
+    },
+    "Enterococcus sp.": {
+      "isolates": 2,
+      "mdr_assessable": 2,
+      "mdr": 0,
+      "median_burden": 0.19
+    },
+    "Escherichia coli": {
+      "isolates": 1,
+      "mdr_assessable": 1,
+      "mdr": 1,
+      "median_burden": 0.36
+    },
+    "Klebsiella aerogenes": {
+      "isolates": 1,
+      "mdr_assessable": 1,
+      "mdr": 0,
+      "median_burden": 0.15
+    },
+    "Klebsiella sp.": {
+      "isolates": 4,
+      "mdr_assessable": 4,
+      "mdr": 0,
+      "median_burden": 0.07
+    },
+    "Moraxella osloensis": {
+      "isolates": 1,
+      "mdr_assessable": 1,
+      "mdr": 0,
+      "median_burden": 0.25
+    },
+    "Morganella morganii": {
+      "isolates": 2,
+      "mdr_assessable": 2,
+      "mdr": 1,
+      "median_burden": 0.37
+    },
+    "Neisseria flava/perflava/subflava": {
+      "isolates": 1,
+      "mdr_assessable": 1,
+      "mdr": 0,
+      "median_burden": 0.22
+    },
+    "Non-fermenting Gram-negative bacillus (unidentified)": {
+      "isolates": 1,
+      "mdr_assessable": 1,
+      "mdr": 0,
+      "median_burden": 0.0
+    },
+    "Proteus vulgaris": {
+      "isolates": 1,
+      "mdr_assessable": 1,
+      "mdr": 0,
+      "median_burden": 0.25
+    },
+    "Pseudomonas aeruginosa": {
+      "isolates": 14,
+      "mdr_assessable": 13,
+      "mdr": 0,
+      "median_burden": 0.0
+    },
+    "Pseudomonas fluorescens": {
+      "isolates": 1,
+      "mdr_assessable": 1,
+      "mdr": 0,
+      "median_burden": 0.0
+    },
+    "Pseudomonas fragi": {
+      "isolates": 1,
+      "mdr_assessable": 1,
+      "mdr": 0,
+      "median_burden": 0.08
+    },
+    "Staphylococcus aureus": {
+      "isolates": 2,
+      "mdr_assessable": 2,
+      "mdr": 1,
+      "median_burden": 0.4
+    },
+    "Streptococcus anginosus": {
+      "isolates": 1,
+      "mdr_assessable": 1,
+      "mdr": 0,
+      "median_burden": 0.0
+    },
+    "Streptococcus mitis/oralis": {
+      "isolates": 21,
+      "mdr_assessable": 18,
+      "mdr": 0,
+      "median_burden": 0.0
+    },
+    "Streptococcus parasanguinis": {
+      "isolates": 1,
+      "mdr_assessable": 1,
+      "mdr": 0,
+      "median_burden": 0.0
+    },
+    "Unidentified (placeholder in sheet)": {
+      "isolates": 1,
+      "mdr_assessable": 1,
+      "mdr": 0,
+      "median_burden": 0.0
+    },
+    "Viridans (alpha-haemolytic) Streptococcus": {
+      "isolates": 5,
+      "mdr_assessable": 3,
+      "mdr": 0,
+      "median_burden": 0.0
+    }
+  },
+  "pct_ns_by_gram_and_category": {
+    "Gram-negative": {
+      "Aminoglycosides": {
+        "tests": 64,
+        "pct_ns": 0.0
+      },
+      "Beta-lactam/beta-lactamase inhibitor": {
+        "tests": 65,
+        "pct_ns": 3.1
+      },
+      "Carbapenems": {
+        "tests": 64,
+        "pct_ns": 0.0
+      },
+      "Extended-spectrum cephalosporins": {
+        "tests": 76,
+        "pct_ns": 40.8
+      },
+      "Fluoroquinolones": {
+        "tests": 36,
+        "pct_ns": 5.6
+      },
+      "Folate pathway inhibitors": {
+        "tests": 21,
+        "pct_ns": 4.8
+      },
+      "Macrolides": {
+        "tests": 1,
+        "pct_ns": 100.0
+      },
+      "Monobactams": {
+        "tests": 13,
+        "pct_ns": 23.1
+      },
+      "Phenicols": {
+        "tests": 18,
+        "pct_ns": 16.7
+      },
+      "Tetracyclines": {
+        "tests": 17,
+        "pct_ns": 5.9
+      }
+    },
+    "Gram-positive": {
+      "Beta-lactam/beta-lactamase inhibitor": {
+        "tests": 4,
+        "pct_ns": 0.0
+      },
+      "Carbapenems": {
+        "tests": 2,
+        "pct_ns": 0.0
+      },
+      "Cephamycins": {
+        "tests": 4,
+        "pct_ns": 50.0
+      },
+      "Extended-spectrum cephalosporins": {
+        "tests": 28,
+        "pct_ns": 0.0
+      },
+      "Fluoroquinolones": {
+        "tests": 5,
+        "pct_ns": 60.0
+      },
+      "Folate pathway inhibitors": {
+        "tests": 4,
+        "pct_ns": 0.0
+      },
+      "Glycopeptides": {
+        "tests": 31,
+        "pct_ns": 3.2
+      },
+      "Glycylcyclines": {
+        "tests": 4,
+        "pct_ns": 50.0
+      },
+      "Lincosamides": {
+        "tests": 4,
+        "pct_ns": 50.0
+      },
+      "Macrolides": {
+        "tests": 5,
+        "pct_ns": 60.0
+      },
+      "Oxazolidinones": {
+        "tests": 6,
+        "pct_ns": 0.0
+      },
+      "Penicillins": {
+        "tests": 3,
+        "pct_ns": 0.0
+      },
+      "Phenicols": {
+        "tests": 28,
+        "pct_ns": 0.0
+      },
+      "Tetracyclines": {
+        "tests": 6,
+        "pct_ns": 33.3
+      }
+    },
+    "Unknown": {
+      "Aminoglycosides": {
+        "tests": 2,
+        "pct_ns": 0.0
+      },
+      "Beta-lactam/beta-lactamase inhibitor": {
+        "tests": 2,
+        "pct_ns": 0.0
+      },
+      "Carbapenems": {
+        "tests": 2,
+        "pct_ns": 0.0
+      },
+      "Extended-spectrum cephalosporins": {
+        "tests": 2,
+        "pct_ns": 0.0
+      },
+      "Fluoroquinolones": {
+        "tests": 1,
+        "pct_ns": 0.0
+      },
+      "Monobactams": {
+        "tests": 1,
+        "pct_ns": 0.0
+      }
+    }
+  },
+  "patients": {
+    "records_with_ast": 52,
+    "patient_units": 53,
+    "assessable": 48,
+    "any_mdr": 6,
+    "pct_any_mdr": 12.5,
+    "any_mdr_identified_only": 4,
+    "pct_any_mdr_identified_only": 8.3,
+    "linked_clinical": 16,
+    "linked_clinical_any_mdr": 3,
+    "linked_clinical_any_mdr_identified_only": 1
+  }
+}
