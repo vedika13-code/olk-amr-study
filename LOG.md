@@ -322,6 +322,8 @@ The laboratory and supervisor could not supply the following. Each is handled so
 | 5 | C28 report is a copy of C25; reports for July barcodes 08 and 17 missing | Sequencing | Excluded / unavailable |
 | 6 | Possible transposed growth labels C7 / C14 | Clinical sheet | Noted; unverifiable |
 | 7 | No negative controls documented; general genome database used for 16S | Sequencing | Limitation |
+| 8 | Clinical patient 1: lesion type Malignant (verrucous carcinoma) but histopathology field reads proliferative verrucous leukoplakia | Clinical sheet | Reported as given; noted (added 2026-10-23, step 9) |
+| 9 | Clinical patient 3: only result is teicoplanin R on *S. mitis* (very unusual) | Antibiogram sheet | Burden not assessable (< 3 drugs); noted (added 2026-10-23, step 9) |
 
 ---
 
@@ -350,3 +352,20 @@ The laboratory and supervisor could not supply the following. Each is handled so
 - Concordance at ≥ 1%: 26/45, 57.8% (95% CI 43.3–71.0); heavy growth 8/10, 80.0% (49.0–94.3); scanty 1/7, 14.3% (2.6–51.3); February 19/30, 63.3% (45.5–78.1); July 7/15, 46.7% (24.8–69.9).
 
 **Decisions:** a first draft sorted samples by the largest *displayed* segment, so the pooled "Other" ranked as dominant in 8 samples and *Streptococcus* dominance was under-counted (14 instead of 18). Fixed: the dominant genus is taken from the full profile. Figure 2 shows per-sample profiles under the laboratory's de-identified codes, with no clinical information.
+
+---
+
+## Step 9 — Part C tables and pre-specified tests (2026-10-23) → `src/09_part_c_tables.py`
+
+**Method:** master table of the 18 clinical patients (clinical + step-6 resistance + step-2 sequencing). Resistance burden assessable only with ≥ 3 drugs tested. Shannon rarefied to 3,000 reads as in step 4. Two exploratory tests pre-specified in the paper framing: (1) burden by malignancy, Mann–Whitney; (2) any extended-spectrum cephalosporin non-susceptibility by malignancy, Fisher's exact. Sensitivity analysis for (1) excludes clinical 3 and 4 (merged antibiogram record).
+
+**Results** (`results/table4_clinical.csv`, `results/table5_amr_microbiome.csv`, `reports/09_part_c.json`)
+- 18 patients (10 malignant, 8 non-malignant); 16 with susceptibility results; burden assessable in 15 (clinical 3 excluded: 1 drug tested).
+- Test 1: median burden 0.00 in both groups (malignant n = 9, 5 with zero; non-malignant n = 6, 4 with zero); U = 29.5, p = 0.79, rank-biserial r = −0.09. Sensitivity: p = 0.39.
+- Test 2: 1/9 vs 1/7, p = 1.0. 2 events in total; one rests only on an uncertain isolate, one is in a merged-record patient.
+- Descriptive only: Shannon median 1.6 malignant vs 2.0 non-malignant; non-oral genus ≥ 10% of reads in 2/10 malignant (C7 *Pseudomonas*, C18 *Enterococcus*) vs 0/8 non-malignant; MDR (identified organism) 1/9 vs 0/7.
+- Missing data (Table 4): smoking not recorded for 6/18, tobacco chewing 14/18, alcohol 8/18, dysplasia 11/18, lesion site 8/18.
+
+**Decisions:** both pre-specified tests reported as specified; no further tests run. The diversity and non-oral patterns are reported descriptively as hypotheses for a larger study. No confounder adjustment (data too incomplete).
+
+**Also in this step:** scripts 07 and 08 now write PDFs without a creation timestamp, so re-running them no longer changes the PDF files.

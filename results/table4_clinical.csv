@@ -1,0 +1,44 @@
+characteristic,category,Malignant (n=10),Non-malignant (n=8),All (n=18)
+"Age, years",median [IQR],59.5 [51.5–61.5],60.0 [51.8–63.5],60.0 [51.5–62.8]
+Sex,Female,3,3,6
+Sex,Male,7,5,12
+Systemic condition,Diabetes,0,1,1
+Systemic condition,Hypertension,3,1,4
+Systemic condition,Not recorded,7,6,13
+Smoking,No,4,4,8
+Smoking,Yes,2,2,4
+Smoking,Not recorded,4,2,6
+Tobacco chewing,No,0,1,1
+Tobacco chewing,Yes,1,2,3
+Tobacco chewing,Not recorded,9,5,14
+Alcohol,Never,1,2,3
+Alcohol,Rarely,2,2,4
+Alcohol,Weekly,0,2,2
+Alcohol,Daily,1,0,1
+Alcohol,Not recorded,6,2,8
+Tooth brushing,Once daily,6,4,10
+Tooth brushing,Twice daily,0,2,2
+Tooth brushing,Not recorded,4,2,6
+Mouthwash use,Never,2,2,4
+Mouthwash use,Occasionally,3,4,7
+Mouthwash use,Daily,1,0,1
+Mouthwash use,Not recorded,4,2,6
+Lesion site,Buccal,2,1,3
+Lesion site,Other,0,2,2
+Lesion site,Tongue,3,2,5
+Lesion site,Not recorded,5,3,8
+Number of lesions,1,2,2,4
+Number of lesions,More than 1,3,2,5
+Number of lesions,Not recorded,5,4,9
+Degree of dysplasia,Mild,2,2,4
+Degree of dysplasia,Moderate,2,1,3
+Degree of dysplasia,Not recorded,6,5,11
+Histopathology,Early invasive squamous cell carcinoma,1,0,1
+Histopathology,Epithelial hyperplasia,0,2,2
+Histopathology,"Hyperkeratosis, hypergranulosis",0,1,1
+Histopathology,Leukoplakia,0,1,1
+Histopathology,Moderately differentiated squamous cell carcinoma,4,0,4
+Histopathology,Proliferative verrucous leukoplakia,1,3,4
+Histopathology,Ulceration with inflammatory granulation,0,1,1
+Histopathology,Verrucous carcinoma,3,0,3
+Histopathology,Well differentiated squamous cell carcinoma with verrucous features,1,0,1

@@ -1,0 +1,59 @@
+{
+  "patients": 18,
+  "by_group": {
+    "Malignant": 10,
+    "Non-malignant": 8
+  },
+  "patients_with_ast": 16,
+  "burden_assessable": 15,
+  "burden_not_assessable_records": [
+    3
+  ],
+  "test1_burden_mann_whitney": {
+    "malignant": {
+      "n": 9,
+      "median": 0.0,
+      "n_zero": 5
+    },
+    "non_malignant": {
+      "n": 6,
+      "median": 0.0,
+      "n_zero": 4
+    },
+    "U": 29.5,
+    "p": 0.79,
+    "rank_biserial_r": -0.09
+  },
+  "test1_sensitivity_without_merged_record_patients": {
+    "malignant": {
+      "n": 9,
+      "median": 0.0,
+      "n_zero": 5
+    },
+    "non_malignant": {
+      "n": 5,
+      "median": 0.0,
+      "n_zero": 4
+    },
+    "U": 28.5,
+    "p": 0.392,
+    "rank_biserial_r": -0.27
+  },
+  "test2_esc_ns_fisher": {
+    "table_rows_malignant_nonmalignant_cols_ns_not": [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "p": 1.0,
+    "events": 2,
+    "events_from_uncertain_isolates_only": 1,
+    "events_in_merged_record_patients": 1
+  },
+  "note": "Exploratory and hypothesis-generating; no adjustment for confounders (smoking and tobacco largely not recorded)."
+}

@@ -20,7 +20,7 @@ The scripts turn these into clean, linked, checked tables, so that the paper's t
 |---|---|---|
 | **A** (n = 60) | Which bacteria grow on the lesions, and which antibiotics still work? | 01, 06, 07 |
 | **B** (n = 31) | What does sequencing show, and does it agree with culture? | 02, 03, 04, 05, 08 |
-| **C** (n = 18) | Do resistance or community features differ between malignant and non-malignant lesions? | everything, via `linkage.py` |
+| **C** (n = 18) | Do resistance or community features differ between malignant and non-malignant lesions? | 09, using 02, 04, 06, 08 via `linkage.py` |
 
 ### How the files flow
 
@@ -39,7 +39,7 @@ linkage.py ─ used by 05 and 06 to know which antibiogram record, clinical reco
              sequencing sample belong to the same patient
 ```
 
-Run order: `01 → 02 → 03 → 04 → 05 → 06 → 07 → 08`. Each script reads only files produced by earlier ones, plus the raw data and `config/`.
+Run order: `01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09`. Each script reads only files produced by earlier ones, plus the raw data and `config/`.
 
 ---
 
@@ -411,6 +411,59 @@ Across all Gram-negative isolates, **0 of 128** aminoglycoside and carbapenem te
 
 ---
 
+## `src/09_part_c_tables.py` — Part C: the 18 clinical patients by lesion type
+
+### What it does
+1. **Builds a master table, one row per clinical patient** (local only, never committed). For each patient it combines:
+   - **Clinical fields:** age, sex, systemic conditions, smoking, tobacco, alcohol, hygiene, lesion site, number of lesions, dysplasia, histopathology.
+   - **Resistance, from step 6:** isolates tested, resistance burden, any cephalosporin resistance, any MDR isolate, any non-oral organism cultured.
+   - **Sequencing, from step 2:** Shannon diversity rarefied to 3,000 reads as in step 4, the dominant genus, and whether a non-oral genus makes up at least 10% of reads.
+
+   Patients are linked through `linkage.py`. Clinical patients 3 and 4, who share one merged antibiogram record, are split by organism.
+2. **Table 4 — clinical characteristics,** malignant (10) vs non-malignant (8). Every variable shows "Not recorded" as its own row, so readers see how much is missing rather than having it silently dropped.
+3. **Table 5 — resistance and community features by lesion type.** Counts come with 95% confidence intervals, and continuous measures as median [IQR] with the number of patients behind each.
+4. **Runs the two pre-specified exploratory tests,** chosen in the paper framing *before* any patient-level results were seen:
+   - **Test 1:** resistance burden, malignant vs non-malignant (Mann–Whitney U).
+   - **Test 2:** any extended-spectrum cephalosporin resistance, malignant vs non-malignant (Fisher's exact).
+
+   Both are reported whatever the result. Dropping or swapping a test after seeing the data would be cherry-picking. A **sensitivity analysis** repeats Test 1 without patients 3 and 4, whose results come from the merged record.
+
+### Two rules worth knowing
+- **Resistance burden needs at least 3 drugs tested.** Clinical patient 3 had one drug tested (teicoplanin, R, on *S. mitis*), which would give a burden of 100% from a single result. That isn't meaningful, so patient 3's burden is marked not assessable.
+- **No adjustment for confounders.** Smoking is missing for 6 of 18 patients and tobacco chewing for 14, so adjusting for them isn't possible. This is stated, not hidden.
+
+### What it produces
+- `results/table4_clinical.csv`, `results/table5_amr_microbiome.csv`, `reports/09_part_c.json`: aggregate.
+- `data/derived/part_c_master.csv`: per patient, local only.
+
+### Key results
+| Measure | Malignant (n=10) | Non-malignant (n=8) |
+|---|---|---|
+| With susceptibility results | 9 | 7 |
+| Resistance burden, median | 0.00 (n=9) | 0.00 (n=6) |
+| Any non-susceptible result | 4/9 | 3/7 |
+| Any cephalosporin resistance | 1/9 | 1/7 |
+| MDR isolate (identified) | 1/9 | 0/7 |
+| Shannon diversity, median | 1.6 | 2.0 |
+| Non-oral genus ≥ 10% of reads | 2/10 | 0/8 |
+
+- **Test 1:** p = 0.79 (sensitivity without patients 3 and 4: p = 0.39).
+- **Test 2:** p = 1.0, on only 2 events. One comes only from an uncertain isolate, and one is in a merged-record patient.
+
+### What it means for the research
+- **No difference in resistance between malignant and non-malignant lesions was detected.** With 15–16 patients this is what you'd expect whether or not a real difference exists. The paper must say "no difference detected", never "no difference".
+- **Test 2 can't inform anything:** 2 events, both weakly supported. The paper reports it, as pre-specified, and explains why it's uninformative.
+- **Two descriptive patterns, for a future, larger study, not as findings:**
+  - malignant lesions had lower median diversity (1.6 vs 2.0)
+  - the only two lesions where a non-oral genus took over at least 10% of reads were malignant (C7 *Pseudomonas*, C18 *Enterococcus*)
+
+  Neither was pre-specified, so neither may be tested or claimed now. That's the honest framing.
+- **New data-quality items:**
+  - patient 1 is recorded as malignant (verrucous carcinoma), but their histopathology entry reads proliferative verrucous leukoplakia
+  - patient 3's only result is teicoplanin R on *S. mitis*, which is very unusual
+
+---
+
 ## `reports/` — what's safe to share
 
 One JSON file per script, holding **only overall counts and summaries**: no ages, no record-level rows. They're committed to the repository so the results can be checked without the patient data. Every number in the LOG and in the paper framing doc can be traced to one of these files.
@@ -431,5 +484,5 @@ All of `data/` is excluded from git by `.gitignore`.
 
 ## What is not built yet
 
-Scripts 01–06 prepare and check the data; script 07 builds Part A and script 08 builds Part B. Still to do:
-- **Part C:** clinical characteristics table; resistance and diversity by lesion type, with at most two pre-specified exploratory tests
+Scripts 01–06 prepare and check the data; 07 builds Part A, 08 Part B and 09 Part C. Still to do:
+- Assembling the tables and figures into the manuscript, and writing the methods and results text

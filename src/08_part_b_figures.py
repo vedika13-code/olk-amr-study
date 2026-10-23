@@ -127,7 +127,8 @@ def figure2(comp, meta, top, stem):
              "Nanopore reads classified with Kraken2 (general genome database).",
              fontsize=6.8, color=MUTED, va="top")
     fig.savefig(f"{stem}.png", dpi=300, bbox_inches="tight", facecolor="white")
-    fig.savefig(f"{stem}.pdf", bbox_inches="tight", facecolor="white")
+    fig.savefig(f"{stem}.pdf", bbox_inches="tight", facecolor="white",
+                metadata={"CreationDate": None, "ModDate": None})  # no timestamp: identical file on every run
     plt.close(fig)
     return n_strep, n_pseudo
 

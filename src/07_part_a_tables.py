@@ -171,7 +171,8 @@ def heatmap(T, n_iso, path_stem):
              "are in Table 2.\nLaboratory interpretations as reported; isolates with uncertain identity excluded.",
              fontsize=6.5, color=MUTED, va="top")
     fig.savefig(f"{path_stem}.png", dpi=300, bbox_inches="tight", facecolor="white")
-    fig.savefig(f"{path_stem}.pdf", bbox_inches="tight", facecolor="white")
+    fig.savefig(f"{path_stem}.pdf", bbox_inches="tight", facecolor="white",
+                metadata={"CreationDate": None, "ModDate": None})  # no timestamp: identical file on every run
     plt.close(fig)
     return drugs, groups
 
