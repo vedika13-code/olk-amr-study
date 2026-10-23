@@ -84,6 +84,12 @@ def detected(genus, prof, thr):
     return sum(prof.get(n, 0) for n in names) >= thr
 
 
+def counts(series):
+    """Value counts as a dict sorted by count (high to low), then by name, so the
+    output is identical whichever pandas version breaks ties."""
+    return {str(k): int(v) for k, v in sorted(series.value_counts().items(), key=lambda kv: (-kv[1], str(kv[0])))}
+
+
 def main():
     seq = {s["sample"]: s for s in json.loads((ROOT / "data/processed/sequencing_samples.json").read_text())}
     usable = {k: v for k, v in seq.items() if v["qc"] == "pass"}
@@ -153,8 +159,8 @@ def main():
         "detection_1pct_by_run": {run: rate(g, key) for run, g in D.groupby("run")},
         "detection_1pct_by_growth": {gr: rate(g, key) for gr, g in D.groupby("growth")},
         "detection_1pct_by_genus": {gen: rate(g, key) for gen, g in D.groupby("genus")},
-        "samples_all_some_none_1pct": sample_class.value_counts().to_dict(),
-        "samples_all_some_none_1pct_by_run": {run: sample_class[[s for s in sample_class.index if run_of[s] == run]].value_counts().to_dict()
+        "samples_all_some_none_1pct": counts(sample_class),
+        "samples_all_some_none_1pct_by_run": {run: counts(sample_class[[s for s in sample_class.index if run_of[s] == run]])
                                               for run in sorted(set(run_of.values()))},
         "notable_genera_10pct_not_cultured": reverse,
         "clinical_culture_tokens_unmatched": unmatched,

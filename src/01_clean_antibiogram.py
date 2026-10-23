@@ -46,6 +46,12 @@ def norm_organism(raw):
     return None
 
 
+def counts(series):
+    """Value counts as a dict sorted by count (high to low), then by name, so the
+    output is identical whichever pandas version breaks ties."""
+    return {str(k): int(v) for k, v in sorted(series.value_counts().items(), key=lambda kv: (-kv[1], str(kv[0])))}
+
+
 def main():
     b = pd.read_excel(RAW, header=None)
     hdr = [str(x).strip() for x in b.iloc[0]]
@@ -200,8 +206,8 @@ def main():
         "distinct_drugs": int(long.drug.nunique()),
         "distinct_classes_counted": int(counted.drug_class.nunique()),
         "unmapped_headers": unmapped_headers,
-        "isolates_by_organism": bact.organism.value_counts().to_dict(),
-        "isolates_by_group": bact.group.value_counts().to_dict(),
+        "isolates_by_organism": counts(bact.organism),
+        "isolates_by_group": counts(bact.group),
         **qc,
     }
     (REP / "01_antibiogram_qc.json").write_text(json.dumps(summary, indent=2))
