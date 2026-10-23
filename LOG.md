@@ -152,8 +152,8 @@ Pipeline Steps 3a and 6.
 | Bacterial isolates with susceptibility results | 76 |
 | Unlabelled isolates (results without organism name) | 5 |
 | Isolates labelled with two organisms | 1 (*E. cloacae* + *S. dysgalactiae*, one result set) |
-| Distinct antibiotics / classes counted | 35 / 17 |
-| Calls counted for resistance | 573 (79 R = 13.8%, 1 I) |
+| Distinct antimicrobial agents / classes counted | 32 / 17 (the report's "distinct_drugs": 35 also includes optochin, the HLG screen and column G) |
+| Calls counted for resistance | 573 (79 R = 13.8%, 1 I); includes 1 antibacterial result recorded on a *Candida albicans* isolate, which step 6 excludes, so the bacterial total is 572 (553 non-intrinsic + 19 expected-resistant) |
 | Same-drug conflicts resolved to R | 2 |
 
 | Organism (bacterial isolates) | n |
