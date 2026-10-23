@@ -29,7 +29,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from linkage import UNMATCHED_ANTIBIOGRAM_RECORDS  # noqa: E402
+from linkage import sample_for_antibiogram_record  # noqa: E402
 
 ENTEROBACTERALES = {"Enterobacter", "Klebsiella", "Citrobacter", "Escherichia", "Morganella", "Proteus"}
 NONFERMENTER = {"Pseudomonas", "Acinetobacter"}
@@ -51,20 +51,6 @@ def tags(iso):
     if iso.genus == "Streptococcus":
         t.add("STREPTOCOCCUS")
     return t
-
-
-def clinical_and_sample(record, genus):
-    """Antibiogram record -> (clinical record, sequencing sample). Record 3 is split by organism."""
-    if record in UNMATCHED_ANTIBIOGRAM_RECORDS:
-        return None, None
-    if record <= 2:
-        return record, f"C{record}"
-    if record == 3:
-        n = 3 if genus == "Streptococcus" else 4
-        return n, f"C{n}"
-    if record <= 17:
-        return record + 1, f"C{record + 1}"
-    return None, f"C{record}"
 
 
 def main():
@@ -95,7 +81,7 @@ def main():
             mdr = "Not assessable"
         else:
             mdr = "No"
-        clin, sample = clinical_and_sample(iso.record, iso.genus)
+        clin, sample = sample_for_antibiogram_record(iso.record, iso.genus)
         rows.append({"isolate_id": iso.isolate_id, "record": iso.record, "clinical_record": clin,
                      "sequencing_sample": sample, "organism": iso.organism if iso.labelled else "(unlabelled)",
                      "genus": iso.genus, "gram": iso.gram, "group": iso.group, "organism_uncertain": uncertain,

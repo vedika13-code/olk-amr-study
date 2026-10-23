@@ -31,3 +31,21 @@ def clinical_for_sample(n: int):
 
 
 UNMATCHED_ANTIBIOGRAM_RECORDS = {18}
+
+
+def sample_for_antibiogram_record(record: int, genus: str = ""):
+    """(clinical record, sequencing sample) for an antibiogram record.
+
+    Record 3 merges clinical patients 3 and 4; its isolates are split by organism:
+    Streptococcus -> clinical 3 (culture: S. mitis), all others -> clinical 4.
+    """
+    if record in UNMATCHED_ANTIBIOGRAM_RECORDS:
+        return None, None
+    if record <= 2:
+        return record, f"C{record}"
+    if record == 3:
+        n = 3 if genus == "Streptococcus" else 4
+        return n, f"C{n}"
+    if record <= 17:
+        return record + 1, f"C{record + 1}"
+    return None, f"C{record}"

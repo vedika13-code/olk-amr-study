@@ -1,22 +1,173 @@
 {
-  "usable_samples": 32,
-  "overall": {
-    "Match": 18,
-    "Mismatch": 8,
-    "Partial": 4,
-    "Inconclusive": 2
+  "rule": "cultured genus detected if >= 1.0% of bacterial reads (also 0.1% and 5%)",
+  "usable_samples": 31,
+  "samples_with_cultured_bacterial_genus": 29,
+  "usable_samples_without_cultured_bacterial_genus": [
+    "C29",
+    "C35"
+  ],
+  "culture_genus_pairs": 45,
+  "detection_by_threshold": {
+    "0.1": {
+      "n": 45,
+      "detected": 28,
+      "pct": 62.2
+    },
+    "1.0": {
+      "n": 45,
+      "detected": 26,
+      "pct": 57.8
+    },
+    "5.0": {
+      "n": 45,
+      "detected": 23,
+      "pct": 51.1
+    }
   },
-  "by_run": {
+  "detection_order_level_1pct": {
+    "n": 45,
+    "detected": 27,
+    "pct": 60.0
+  },
+  "detection_1pct_by_run": {
     "2026-02-24": {
-      "Match": 13,
-      "Mismatch": 3,
-      "Partial": 2
+      "n": 30,
+      "detected": 19,
+      "pct": 63.3
     },
     "2026-07-02": {
-      "Match": 5,
-      "Mismatch": 5,
-      "Inconclusive": 2,
-      "Partial": 2
+      "n": 15,
+      "detected": 7,
+      "pct": 46.7
     }
-  }
+  },
+  "detection_1pct_by_growth": {
+    "heavy": {
+      "n": 10,
+      "detected": 8,
+      "pct": 80.0
+    },
+    "moderate": {
+      "n": 1,
+      "detected": 0,
+      "pct": 0.0
+    },
+    "not recorded": {
+      "n": 27,
+      "detected": 17,
+      "pct": 63.0
+    },
+    "scanty": {
+      "n": 7,
+      "detected": 1,
+      "pct": 14.3
+    }
+  },
+  "detection_1pct_by_genus": {
+    "Acinetobacter": {
+      "n": 2,
+      "detected": 0,
+      "pct": 0.0
+    },
+    "Enterobacter": {
+      "n": 2,
+      "detected": 0,
+      "pct": 0.0
+    },
+    "Enterococcus": {
+      "n": 2,
+      "detected": 0,
+      "pct": 0.0
+    },
+    "Klebsiella": {
+      "n": 2,
+      "detected": 1,
+      "pct": 50.0
+    },
+    "Lactobacillus": {
+      "n": 1,
+      "detected": 0,
+      "pct": 0.0
+    },
+    "Moraxella": {
+      "n": 1,
+      "detected": 0,
+      "pct": 0.0
+    },
+    "Neisseria": {
+      "n": 5,
+      "detected": 4,
+      "pct": 80.0
+    },
+    "Parvimonas": {
+      "n": 1,
+      "detected": 1,
+      "pct": 100.0
+    },
+    "Pseudomonas": {
+      "n": 9,
+      "detected": 3,
+      "pct": 33.3
+    },
+    "Staphylococcus": {
+      "n": 3,
+      "detected": 1,
+      "pct": 33.3
+    },
+    "Streptococcus": {
+      "n": 17,
+      "detected": 16,
+      "pct": 94.1
+    }
+  },
+  "samples_all_some_none_1pct": {
+    "all": 15,
+    "some": 8,
+    "none": 6
+  },
+  "samples_all_some_none_1pct_by_run": {
+    "2026-02-24": {
+      "all": 11,
+      "some": 5,
+      "none": 2
+    },
+    "2026-07-02": {
+      "all": 4,
+      "none": 4,
+      "some": 3
+    }
+  },
+  "notable_genera_10pct_not_cultured": [
+    {
+      "sample": "C18",
+      "run": "2026-02-24",
+      "genus": "Enterococcus",
+      "pct": 44.2
+    },
+    {
+      "sample": "C25",
+      "run": "2026-07-02",
+      "genus": "Escherichia",
+      "pct": 14.9
+    },
+    {
+      "sample": "C25",
+      "run": "2026-07-02",
+      "genus": "Salmonella",
+      "pct": 14.8
+    },
+    {
+      "sample": "C33",
+      "run": "2026-07-02",
+      "genus": "Staphylococcus",
+      "pct": 63.5
+    },
+    {
+      "sample": "C41",
+      "run": "2026-07-02",
+      "genus": "Pseudomonas",
+      "pct": 85.3
+    }
+  ],
+  "clinical_culture_tokens_unmatched": []
 }

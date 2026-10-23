@@ -29,6 +29,12 @@ candida albicans,Candida albicans,Candida,Fungus,Fungus,fungus
 candida tropicalis,Candida tropicalis,Candida,Fungus,Fungus,fungus
 yeast,Yeast (unidentified),Unidentified yeast,Fungus,Fungus,fungus
 species names has to enter,Unidentified (placeholder in sheet),Unidentified,Unknown,Unknown,bacterium
+beta h strep|beta-h strep|bh-strep,Beta-haemolytic Streptococcus,Streptococcus,Gram-positive,Non-oral,bacterium
+strep.*mitis,Streptococcus mitis/oralis,Streptococcus,Gram-positive,Oral commensal,bacterium
+para ?sangu,Streptococcus parasanguinis,Streptococcus,Gram-positive,Oral commensal,bacterium
+nisseria,Neisseria flava/perflava/subflava,Neisseria,Gram-negative,Oral commensal,bacterium
+c\. ?albicans,Candida albicans,Candida,Fungus,Fungus,fungus
+lacto ?bacillus,Lactobacillus fermentum,Lactobacillus,Gram-positive,Oral commensal,bacterium
 no growth,No growth,,,,no_growth
 no ast,(annotation) no AST performed on previous isolate,,,,note_no_ast
 d zone,(annotation) D-test positive on previous isolate,,,,note_dtest
