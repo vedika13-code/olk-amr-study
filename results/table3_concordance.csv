@@ -1,0 +1,19 @@
+section,subgroup,culture_genus_pairs,detected,pct,ci95_low,ci95_high
+Threshold,>= 0.1% of bacterial reads,45,28,62.2,47.6,74.9
+Threshold,>= 1.0% of bacterial reads,45,26,57.8,43.3,71.0
+Threshold,>= 5.0% of bacterial reads,45,23,51.1,37.0,65.0
+Growth amount (>= 1%),heavy,10,8,80.0,49.0,94.3
+Growth amount (>= 1%),moderate,1,0,0.0,0.0,79.3
+Growth amount (>= 1%),scanty,7,1,14.3,2.6,51.3
+Growth amount (>= 1%),not recorded,27,17,63.0,44.2,78.5
+Sequencing run (>= 1%),"February run (C1–C18, all clinical patients)",30,19,63.3,45.5,78.1
+Sequencing run (>= 1%),July run,15,7,46.7,24.8,69.9
+Cultured genus (>= 1%),Acinetobacter,2,0,0.0,0.0,65.8
+Cultured genus (>= 1%),Enterobacter,2,0,0.0,0.0,65.8
+Cultured genus (>= 1%),Enterococcus,2,0,0.0,0.0,65.8
+Cultured genus (>= 1%),Klebsiella,2,1,50.0,9.5,90.5
+Cultured genus (>= 1%),Neisseria,5,4,80.0,37.6,96.4
+Cultured genus (>= 1%),Pseudomonas,9,3,33.3,12.1,64.6
+Cultured genus (>= 1%),Staphylococcus,3,1,33.3,6.1,79.2
+Cultured genus (>= 1%),Streptococcus,17,16,94.1,73.0,99.0
+Cultured genus (>= 1%),Other genera (1 pair each),3,1,33.3,6.1,79.2

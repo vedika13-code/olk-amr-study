@@ -337,3 +337,16 @@ The laboratory and supervisor could not supply the following. Each is handled so
 - Gram-negative aminoglycoside and carbapenem tests: 0 of 128 non-susceptible.
 
 **Decisions:** figure title states the finding; groups with < 5 tested isolates (*Acinetobacter*, other Gram-negative, staphylococci, enterococci) reported in Table 2 only. The paper will call this a pilot antibiogram, since guidance prefers ≥ 30 isolates per organism.
+
+---
+
+## Step 8 — Part B figure and concordance table (2026-10-23) → `src/08_part_b_figures.py`
+
+**Method:** per-sample genus composition of the 31 usable samples (bacterial reads), Enterobacterales merged, top 8 genera by mean share coloured (palette validated for colour-blind safety), the rest grouped as Other; panels by run; samples sorted by dominant genus; where the dominant genus falls within Other it is labelled. Table 3 restates the step-5 concordance with Wilson 95% confidence intervals.
+
+**Results** (`results/`, `reports/08_part_b.json`)
+- Dominant genus: *Streptococcus* 18/31, *Pseudomonas* 4 (C7, C25, C41, C45), *Haemophilus* 2, one each for *Gemella*, *Neisseria*, Enterobacterales, *Parvimonas*, *Enterococcus*, *Staphylococcus*, *Ottowia*.
+- Mean share: *Streptococcus* 33.7%, *Pseudomonas* 10.4%, *Gemella* 9.9%, *Haemophilus* 7.6%, Enterobacterales 4.7%, *Neisseria* 4.5%, *Granulicatella* 3.3%, *Veillonella* 2.7%, Other 23.1%.
+- Concordance at ≥ 1%: 26/45, 57.8% (95% CI 43.3–71.0); heavy growth 8/10, 80.0% (49.0–94.3); scanty 1/7, 14.3% (2.6–51.3); February 19/30, 63.3% (45.5–78.1); July 7/15, 46.7% (24.8–69.9).
+
+**Decisions:** a first draft sorted samples by the largest *displayed* segment, so the pooled "Other" ranked as dominant in 8 samples and *Streptococcus* dominance was under-counted (14 instead of 18). Fixed: the dominant genus is taken from the full profile. Figure 2 shows per-sample profiles under the laboratory's de-identified codes, with no clinical information.

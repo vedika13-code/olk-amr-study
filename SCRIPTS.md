@@ -19,7 +19,7 @@ The scripts turn these into clean, linked, checked tables, so that the paper's t
 | Paper part | Question | Main scripts it relies on |
 |---|---|---|
 | **A** (n = 60) | Which bacteria grow on the lesions, and which antibiotics still work? | 01, 06, 07 |
-| **B** (n = 31) | What does sequencing show, and does it agree with culture? | 02, 03, 04, 05 |
+| **B** (n = 31) | What does sequencing show, and does it agree with culture? | 02, 03, 04, 05, 08 |
 | **C** (n = 18) | Do resistance or community features differ between malignant and non-malignant lesions? | everything, via `linkage.py` |
 
 ### How the files flow
@@ -39,7 +39,7 @@ linkage.py ─ used by 05 and 06 to know which antibiogram record, clinical reco
              sequencing sample belong to the same patient
 ```
 
-Run order: `01 → 02 → 03 → 04 → 05 → 06 → 07`. Each script reads only files produced by earlier ones, plus the raw data and `config/`.
+Run order: `01 → 02 → 03 → 04 → 05 → 06 → 07 → 08`. Each script reads only files produced by earlier ones, plus the raw data and `config/`.
 
 ---
 
@@ -375,6 +375,42 @@ Across all Gram-negative isolates, **0 of 128** aminoglycoside and carbapenem te
 
 ---
 
+## `src/08_part_b_figures.py` — Part B results: lesion communities and culture–sequencing agreement
+
+### What it does
+1. **Figure 2 — what bacteria are in each lesion.** One bar per usable sample (31), each split into the share of its bacterial reads that belongs to each genus. The two sequencing runs are drawn as separate panels, so the run difference stays visible.
+   - **The 8 genera with the highest average share get a colour;** everything else is grey "Other". More than 8 colours stop being distinguishable, especially for colour-blind readers. The 8 colours come from a palette validated for colour-blind safety.
+   - **All Enterobacterales genera are merged into one colour,** because 16S sequencing can't reliably tell *E. coli*, *Klebsiella*, *Enterobacter*, *Salmonella* and their relatives apart.
+   - **Samples are sorted by their dominant genus,** the single largest one. When that genus falls inside grey "Other", its name and share are written in italics inside the grey segment. That way a sample dominated by an uncoloured genus (e.g. C33, 64% *Staphylococcus*) isn't hidden.
+   - **Low-input samples** (under 10,000 reads) are marked with *.
+2. **Table 3 — does sequencing find what culture grew?** This is the step-5 comparison, laid out for the manuscript, with a 95% confidence interval for every percentage (Wilson method, which suits small numbers). It's broken down by detection threshold, growth amount, sequencing run, and cultured genus.
+3. **Figure 2 summary table** (`figure2_summary_by_run.csv`): the average share of each genus overall and per run. It's the figure's numbers in table form, which journals and colour-blind readers both need.
+
+### What it produces
+- `results/figure2_composition.png` / `.pdf`. This shows **one bar per sample**, under the lab's de-identified codes (C1, C2…), with no clinical information. It's standard in microbiome papers, but it is per-sample data.
+- `results/figure2_summary_by_run.csv`, `results/table3_concordance.csv`, `reports/08_part_b.json`: all aggregate.
+
+### Key results
+- ***Streptococcus* is the dominant genus in 18 of 31 lesion samples.** Four samples are dominated by *Pseudomonas* (C7, C25, C41, C45). The rest are dominated by *Haemophilus* (2), and by *Gemella*, *Neisseria*, Enterobacterales, *Parvimonas*, *Enterococcus*, *Staphylococcus* or *Ottowia* (1 each).
+- **Average share across samples:** *Streptococcus* 33.7%, *Pseudomonas* 10.4%, *Gemella* 9.9%, *Haemophilus* 7.6%, Enterobacterales 4.7%, *Neisseria* 4.5%.
+
+| Culture–sequencing agreement (cultured genus at ≥ 1% of reads) | Detected | % (95% CI) |
+|---|---|---|
+| All cultured genera | 26/45 | 58% (43–71) |
+| Heavy growth | 8/10 | 80% (49–94) |
+| Scanty growth | 1/7 | 14% (3–51) |
+| February run | 19/30 | 63% (46–78) |
+| July run | 7/15 | 47% (25–70) |
+| *Streptococcus* | 16/17 | 94% (73–99) |
+| *Pseudomonas* | 3/9 | 33% (12–65) |
+
+### What it means for the research
+- **Most lesions are dominated by ordinary oral bacteria,** as expected. The interesting minority are the lesions taken over by a single non-oral organism: *Pseudomonas* in 4, Enterobacterales in C36. These are the samples to compare with their resistance results and diagnoses in Part C.
+- **The confidence intervals are wide,** because the numbers are small. The paper should present detection rates as estimates. For example, the heavy-vs-scanty difference is large (80% vs 14%), but its intervals (49–94% vs 3–51%) show how imprecise each estimate is.
+- **Some dominant genera are likely artefacts.** *Ottowia* (C23) is an environmental genus not expected in the mouth, possibly contamination, and C23 is in the lower-quality July run. The figure shows it openly rather than hiding it, and the paper's limitations already cover contamination.
+
+---
+
 ## `reports/` — what's safe to share
 
 One JSON file per script, holding **only overall counts and summaries**: no ages, no record-level rows. They're committed to the repository so the results can be checked without the patient data. Every number in the LOG and in the paper framing doc can be traced to one of these files.
@@ -395,6 +431,5 @@ All of `data/` is excluded from git by `.gitignore`.
 
 ## What is not built yet
 
-Scripts 01–06 prepare and check the data; script 07 builds Part A. Still to do:
-- **Part B:** stacked bar chart of the top genera per lesion; concordance table for the manuscript
+Scripts 01–06 prepare and check the data; script 07 builds Part A and script 08 builds Part B. Still to do:
 - **Part C:** clinical characteristics table; resistance and diversity by lesion type, with at most two pre-specified exploratory tests

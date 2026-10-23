@@ -43,4 +43,5 @@ python src/04_lesion_vs_healthy.py
 python src/05_culture_vs_sequencing.py
 python src/06_amr_features.py
 python src/07_part_a_tables.py
+python src/08_part_b_figures.py
 ```

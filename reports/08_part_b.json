@@ -1,0 +1,212 @@
+{
+  "usable_samples": 31,
+  "by_run": {
+    "2026-02-24": 18,
+    "2026-07-02": 13
+  },
+  "top_genera_coloured": [
+    "Streptococcus",
+    "Pseudomonas",
+    "Gemella",
+    "Haemophilus",
+    "Enterobacterales",
+    "Neisseria",
+    "Granulicatella",
+    "Veillonella"
+  ],
+  "dominant_genus_counts": {
+    "Streptococcus": 18,
+    "Pseudomonas": 4,
+    "Haemophilus": 2,
+    "Enterobacterales": 1,
+    "Enterococcus": 1,
+    "Gemella": 1,
+    "Neisseria": 1,
+    "Ottowia": 1,
+    "Parvimonas": 1,
+    "Staphylococcus": 1
+  },
+  "streptococcus_dominant": 18,
+  "pseudomonas_dominant": 4,
+  "pseudomonas_dominant_samples": [
+    "C7",
+    "C25",
+    "C41",
+    "C45"
+  ],
+  "mean_pct_all_samples": {
+    "Streptococcus": 33.7,
+    "Pseudomonas": 10.4,
+    "Gemella": 9.9,
+    "Haemophilus": 7.6,
+    "Enterobacterales": 4.7,
+    "Neisseria": 4.5,
+    "Granulicatella": 3.3,
+    "Veillonella": 2.7,
+    "Other": 23.1
+  },
+  "concordance": [
+    {
+      "section": "Threshold",
+      "subgroup": ">= 0.1% of bacterial reads",
+      "culture_genus_pairs": 45,
+      "detected": 28,
+      "pct": 62.2,
+      "ci95_low": 47.6,
+      "ci95_high": 74.9
+    },
+    {
+      "section": "Threshold",
+      "subgroup": ">= 1.0% of bacterial reads",
+      "culture_genus_pairs": 45,
+      "detected": 26,
+      "pct": 57.8,
+      "ci95_low": 43.3,
+      "ci95_high": 71.0
+    },
+    {
+      "section": "Threshold",
+      "subgroup": ">= 5.0% of bacterial reads",
+      "culture_genus_pairs": 45,
+      "detected": 23,
+      "pct": 51.1,
+      "ci95_low": 37.0,
+      "ci95_high": 65.0
+    },
+    {
+      "section": "Growth amount (>= 1%)",
+      "subgroup": "heavy",
+      "culture_genus_pairs": 10,
+      "detected": 8,
+      "pct": 80.0,
+      "ci95_low": 49.0,
+      "ci95_high": 94.3
+    },
+    {
+      "section": "Growth amount (>= 1%)",
+      "subgroup": "moderate",
+      "culture_genus_pairs": 1,
+      "detected": 0,
+      "pct": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 79.3
+    },
+    {
+      "section": "Growth amount (>= 1%)",
+      "subgroup": "scanty",
+      "culture_genus_pairs": 7,
+      "detected": 1,
+      "pct": 14.3,
+      "ci95_low": 2.6,
+      "ci95_high": 51.3
+    },
+    {
+      "section": "Growth amount (>= 1%)",
+      "subgroup": "not recorded",
+      "culture_genus_pairs": 27,
+      "detected": 17,
+      "pct": 63.0,
+      "ci95_low": 44.2,
+      "ci95_high": 78.5
+    },
+    {
+      "section": "Sequencing run (>= 1%)",
+      "subgroup": "February run (C1\u2013C18, all clinical patients)",
+      "culture_genus_pairs": 30,
+      "detected": 19,
+      "pct": 63.3,
+      "ci95_low": 45.5,
+      "ci95_high": 78.1
+    },
+    {
+      "section": "Sequencing run (>= 1%)",
+      "subgroup": "July run",
+      "culture_genus_pairs": 15,
+      "detected": 7,
+      "pct": 46.7,
+      "ci95_low": 24.8,
+      "ci95_high": 69.9
+    },
+    {
+      "section": "Cultured genus (>= 1%)",
+      "subgroup": "Acinetobacter",
+      "culture_genus_pairs": 2,
+      "detected": 0,
+      "pct": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 65.8
+    },
+    {
+      "section": "Cultured genus (>= 1%)",
+      "subgroup": "Enterobacter",
+      "culture_genus_pairs": 2,
+      "detected": 0,
+      "pct": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 65.8
+    },
+    {
+      "section": "Cultured genus (>= 1%)",
+      "subgroup": "Enterococcus",
+      "culture_genus_pairs": 2,
+      "detected": 0,
+      "pct": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 65.8
+    },
+    {
+      "section": "Cultured genus (>= 1%)",
+      "subgroup": "Klebsiella",
+      "culture_genus_pairs": 2,
+      "detected": 1,
+      "pct": 50.0,
+      "ci95_low": 9.5,
+      "ci95_high": 90.5
+    },
+    {
+      "section": "Cultured genus (>= 1%)",
+      "subgroup": "Neisseria",
+      "culture_genus_pairs": 5,
+      "detected": 4,
+      "pct": 80.0,
+      "ci95_low": 37.6,
+      "ci95_high": 96.4
+    },
+    {
+      "section": "Cultured genus (>= 1%)",
+      "subgroup": "Pseudomonas",
+      "culture_genus_pairs": 9,
+      "detected": 3,
+      "pct": 33.3,
+      "ci95_low": 12.1,
+      "ci95_high": 64.6
+    },
+    {
+      "section": "Cultured genus (>= 1%)",
+      "subgroup": "Staphylococcus",
+      "culture_genus_pairs": 3,
+      "detected": 1,
+      "pct": 33.3,
+      "ci95_low": 6.1,
+      "ci95_high": 79.2
+    },
+    {
+      "section": "Cultured genus (>= 1%)",
+      "subgroup": "Streptococcus",
+      "culture_genus_pairs": 17,
+      "detected": 16,
+      "pct": 94.1,
+      "ci95_low": 73.0,
+      "ci95_high": 99.0
+    },
+    {
+      "section": "Cultured genus (>= 1%)",
+      "subgroup": "Other genera (1 pair each)",
+      "culture_genus_pairs": 3,
+      "detected": 1,
+      "pct": 33.3,
+      "ci95_low": 6.1,
+      "ci95_high": 79.2
+    }
+  ]
+}
