@@ -1,12 +1,12 @@
 {
-  "lesion_samples": 32,
+  "lesion_samples": 31,
   "healthy_samples": 176,
   "shannon": {
     "lesion": {
-      "median": 1.51,
-      "q1": 1.0,
+      "median": 1.52,
+      "q1": 1.04,
       "q3": 1.95,
-      "n": 32
+      "n": 31
     },
     "healthy": {
       "median": 1.79,
@@ -14,14 +14,17 @@
       "q3": 2.19,
       "n": 176
     },
-    "mann_whitney_p": 0.081
+    "mann_whitney_p_range_over_seeds": [
+      0.117,
+      0.124
+    ]
   },
   "richness": {
     "lesion": {
-      "median": 24.5,
-      "q1": 15.96,
-      "q3": 32.75,
-      "n": 32
+      "median": 24.59,
+      "q1": 17.85,
+      "q3": 32.36,
+      "n": 31
     },
     "healthy": {
       "median": 20.5,
@@ -29,13 +32,18 @@
       "q3": 27.75,
       "n": 176
     },
-    "mann_whitney_p": 0.051
+    "mann_whitney_p_range_over_seeds": [
+      0.035,
+      0.043
+    ]
   },
+  "seeds": 20,
+  "draws_per_sample": 100,
   "genera": {
     "Pseudomonas": {
       "healthy_mean_pct": 3.6,
       "healthy_n_over_1pct": 19,
-      "lesion_mean_pct": 10.1,
+      "lesion_mean_pct": 10.4,
       "lesion_n_over_1pct": 4
     },
     "Klebsiella": {
@@ -65,13 +73,13 @@
     "Staphylococcus": {
       "healthy_mean_pct": 9.9,
       "healthy_n_over_1pct": 63,
-      "lesion_mean_pct": 4.6,
-      "lesion_n_over_1pct": 4
+      "lesion_mean_pct": 2.2,
+      "lesion_n_over_1pct": 3
     },
     "Streptococcus": {
       "healthy_mean_pct": 16.5,
       "healthy_n_over_1pct": 154,
-      "lesion_mean_pct": 32.7,
+      "lesion_mean_pct": 33.7,
       "lesion_n_over_1pct": 28
     }
   }
