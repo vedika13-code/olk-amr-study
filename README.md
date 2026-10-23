@@ -28,7 +28,7 @@ data/raw/antibiogram_60_patients.xlsx
 data/raw/clinical_18_patients.xlsx
 data/raw/sequencing/C<n>.html                    # Nanopore wf-metagenomics reports
 data/raw/reference/healthy_oral_microbiome_india_report.html
-data/derived/crosscheck_verdicts.csv             # manual culture-vs-sequencing verdicts
+# data/derived/ is written by the scripts (e.g. concordance_by_genus.csv)
 ```
 
 ## Run

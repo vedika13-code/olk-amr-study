@@ -39,6 +39,8 @@ One entry per step: what was done, inputs, decisions, results, open issues. Resu
 
 ## Step 2 — Sequencing extraction and QC (2026-10-21) → `src/02_extract_sequencing.py`
 
+> **Revised 2026-10-23** (see "Revisions" below): QC cutoff now applied to bacterial genus-assigned reads; C42 fails; 31 usable samples.
+
 **Method:** parsed each report's read summary, diversity indices and genus/species abundance tables. QC threshold 3,000 reads (the healthy cohort's rarefaction depth). Duplicate detection by identical genus table + read count.
 
 **Results** (`reports/02_sequencing_qc.json`)
@@ -57,6 +59,8 @@ One entry per step: what was done, inputs, decisions, results, open issues. Resu
 ---
 
 ## Step 5 — Culture vs sequencing agreement (2026-10-21) → `src/05_culture_vs_sequencing.py`
+
+> **Superseded 2026-10-23:** hand verdicts replaced by a fixed detection rule (see "Revisions" below). Kept here as a record.
 
 **Method:** for each usable sample, compared the cultured organisms (corrected linkage) with its genus profile, weighting heavy-growth organisms. Verdicts recorded by hand in `data/derived/crosscheck_verdicts.csv` (local).
 
@@ -87,6 +91,8 @@ One entry per step: what was done, inputs, decisions, results, open issues. Resu
 ---
 
 ## Step 4 — First lesion vs healthy comparison (2026-10-21) → `src/04_lesion_vs_healthy.py`
+
+> **Superseded 2026-10-23:** rarefaction redone without replacement over 20 seeds (see "Revisions" below).
 
 **Method:** lesion genus profiles rarefied to 3,000 reads by multinomial subsampling (20 repeats, seed 1) to match the healthy depth; Mann–Whitney U tests.
 
@@ -162,7 +168,7 @@ Pipeline Steps 3a and 6.
 | Others (≤ 2 each) | 25 |
 
 **Open issues**
-- Meaning of column `G` (11 entries) to confirm with the microbiology lab.
+- ~~Meaning of column `G` (11 entries) to confirm with the microbiology lab.~~ **Resolved 2026-10-23:** `G` appears only on Enterobacterales isolates and every call is S, so excluding it cannot change any result.
 - The 5 unlabelled isolates and the 1 mixed-label isolate are excluded from organism-specific resistance tables, but kept in patient-level resistance burden.
 
 
@@ -223,3 +229,96 @@ Pipeline Steps 3a and 6.
 **Decisions**
 - **MDR is too rare for Part C** (1 certain MDR patient among 16 linked) → Part C uses resistance burden and extended-spectrum cephalosporin NS instead. 7 of the 16 linked patients have any NS result (median pooled burden 0.00, IQR 0.00–0.14).
 - Part A reports MDR both ways (all isolates and identified only).
+
+---
+
+# Revisions — 2026-10-23
+
+Triggered by a critical review of the proposal. All results below replace the corresponding earlier numbers.
+
+## Unknowns and how they are handled
+
+The laboratory and supervisor could not supply the following. Each is handled so the analysis does not depend on it, and each becomes a stated limitation.
+
+| Unknown | What the data shows | Handling in the paper |
+|---|---|---|
+| Diagnosis and lesion site for 42 of 60 patients | Only the 18 clinical records have them (10 malignant, 8 non-malignant) | Part A pooled as "patients with oral potentially malignant disorders or oral cancer"; any split by diagnosis only within the 18 |
+| Swab method and sampling site | Not recorded | "Lesion swab, as recorded by the laboratory"; limitation |
+| Susceptibility standard (CLSI / EUCAST) and version | Not recorded. Some *Klebsiella* ceftazidime calls are R despite 28–30 mm zones, consistent with ESBL-based overriding of zone readings | Laboratory S/R calls used as reported; no re-interpretation from zones (disc contents also unknown) |
+| Sequencing method | **From the reports:** ONT wf-metagenomics v2.13.0, Kraken2 against the general **Standard-8** genome database (not a 16S database), no read-length filter (min_len 0, max_len none), no read-quality filter, no host removal; identical settings in all 39 reports. Amplicon region and kit not recorded | Genus level only, no species names; bacteria-only profiles; February run as the main analysis; no negative controls documented → limitation |
+| Verification of record linkage | Internal checks (age, sex, distinctive organisms) are the verification | Linkage method and confidence described in methods |
+| Column `G` | Only on Enterobacterales; all S | Footnote; immaterial |
+| Ethics scope, authorship, target journal | — | **Must be confirmed by the supervisor before submission**; does not block analysis |
+
+## Step 2 (revised) — Bacteria-only profiles and QC
+
+**Changes**
+- Each report's genus rows carry their lineage, so profiles are now restricted to Bacteria and renormalised (`genus_bacterial`, with read counts). Non-bacterial reads in usable samples are negligible: 641 of 1,857,744 (human, viral, unclassified).
+- QC cutoff applied to **reads assigned to a bacterial genus** (≥ 3,000), so every usable sample can be rarefied to the healthy cohort's depth. **C42 now fails** (3,020 total reads, 2,763 bacterial genus reads).
+- Samples with < 10,000 reads are flagged as low-input: C8, C12, C24, C30.
+
+| Run | Reports | Pass | Fail | Duplicate |
+|---|---|---|---|---|
+| 2026-02-24 | 18 | 18 | 0 | 0 |
+| 2026-07-02 | 21 | 13 | 7 (C19, C21, C22, C31, C32, C42, C44) | 1 (C28) |
+| **Total** | **39** | **31** | **7** | **1** |
+
+## Step 4 (revised) — Lesion vs healthy diversity
+
+**Method change:** rarefaction now subsamples each lesion sample's genus read counts **without replacement** (multivariate hypergeometric, 100 draws per sample, mean taken), the standard approach. Because the result is random, the Mann–Whitney test is repeated over 20 seeds and the p-value range reported.
+
+| Measure (genus level) | Lesions (n = 31), median [IQR] | Healthy (n = 176), median [IQR] | p (range over 20 seeds) |
+|---|---|---|---|
+| Shannon | 1.52 [1.04–1.95] | 1.79 [1.37–2.19] | 0.117–0.124 |
+| Richness | 24.6 [17.9–32.4] | 20.5 [14.0–27.8] | 0.035–0.043 |
+
+**Interpretation:** with correct rarefaction the result is stable across seeds. Shannon diversity does not differ. Lesions show slightly higher genus richness, but richness is the measure most sensitive to platform, primers and classifier (Nanopore + Kraken2 genome database vs Illumina V3–V4 + GTDB), so it cannot be read biologically. The earlier statement "richness not significant" (p 0.047–0.051, sampling with replacement) is withdrawn. Decision unchanged: the healthy comparison is context or supplementary only.
+
+## Step 5 (revised) — Rule-based culture vs sequencing concordance
+
+**Rule:** a cultured genus is *detected* if it makes up ≥ 1% of the sample's bacterial reads (sensitivity thresholds 0.1% and 5%). Culture genera come from the antibiogram isolates (mapped with `linkage.sample_for_antibiogram_record`) and, for C1–C18, the clinical sheet's culture text, which also records growth amount. Fungi, unlabelled and unidentified isolates are excluded; the two-organism isolate counts as both genera. *Lactobacillus* also matches *Limosilactobacillus*.
+
+**Results** (`reports/05_culture_vs_sequencing.json`; 29 of 31 usable samples have a cultured bacterial genus; C29 had no growth and C35 only *Candida*)
+
+| Threshold | Culture–genus pairs detected (n = 45) |
+|---|---|
+| ≥ 0.1% | 28 (62.2%) |
+| **≥ 1%** | **26 (57.8%)** |
+| ≥ 5% | 23 (51.1%) |
+| ≥ 1%, Enterobacterales matched at order level | 27 (60.0%) |
+
+| Subgroup (≥ 1%) | Detected |
+|---|---|
+| February run | 19/30 (63.3%) |
+| July run | 7/15 (46.7%) |
+| Heavy growth | 8/10 (80%) |
+| Scanty growth | 1/7 (14%) |
+| *Streptococcus* | 16/17 |
+| *Neisseria* | 4/5 |
+| *Pseudomonas* | 3/9 |
+| *Acinetobacter*, *Enterobacter*, *Enterococcus* | 0/2 each |
+
+| Samples (≥ 1%) | All cultured genera detected | Some | None |
+|---|---|---|---|
+| February | 11 | 5 | 2 |
+| July | 4 | 3 | 4 |
+
+**Notable genera at ≥ 10% in sequencing but not cultured:** C18 *Enterococcus* 44%, C25 *Escherichia*/*Salmonella* 15% each (Enterobacteriaceae), C33 *Staphylococcus* 64%, C41 *Pseudomonas* 85%.
+
+**Findings**
+- Detection tracks growth amount (heavy 80% vs scanty 14%), which supports both the linkage and the rule.
+- Oral commensals (*Streptococcus*, *Neisseria*) agree well; cultured *Pseudomonas* is usually not detected (3/9). Possible reasons: different swabs for culture and sequencing, culture selecting a minor population, or sample-labelling errors.
+- **Data-quality note:** C7's *Pseudomonas* was recorded as scanty growth but is 99% of reads, while C14's was recorded as heavy but is 0.01%. The growth labels of these two may be transposed; this cannot be checked.
+- **Agreement with the earlier hand verdicts:** every hand "Mismatch" is "none" (6) or "some" (1) under the rule; 14 of 18 hand "Match" samples are "all", the other 4 "some" (minor organisms missed). The rule reproduces the earlier picture and is now reproducible.
+
+## Data-quality register
+
+| # | Issue | Where | Status |
+|---|---|---|---|
+| 1 | Antibiogram record 3 merges clinical 3 and 4; numbering shifted by one for clinical 4–18 | Antibiogram sheet | Corrected in linkage |
+| 2 | Antibiogram record 18 matches no other record | Antibiogram sheet | Excluded from linked analyses |
+| 3 | 9 S results on EUCAST expected-R pairs (e.g. Gram-negative drugs on *Streptococcus* rows, vancomycin on a *Pseudomonas* row) | Antibiogram sheet | Reported; results possibly entered against the wrong isolate |
+| 4 | *Klebsiella* ceftazidime R with 28–30 mm zones | Antibiogram sheet | Consistent with ESBL override; noted |
+| 5 | C28 report is a copy of C25; reports for July barcodes 08 and 17 missing | Sequencing | Excluded / unavailable |
+| 6 | Possible transposed growth labels C7 / C14 | Clinical sheet | Noted; unverifiable |
+| 7 | No negative controls documented; general genome database used for 16S | Sequencing | Limitation |
