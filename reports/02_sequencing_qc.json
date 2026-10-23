@@ -7,18 +7,30 @@
       "duplicate": 0
     },
     "2026-07-02": {
-      "pass": 14,
-      "fail": 6,
+      "pass": 13,
+      "fail": 7,
       "duplicate": 1
     }
   },
-  "usable": 32,
+  "workflow_settings": [
+    "{\"classifier\": \"kraken2\", \"database_set\": \"Standard-8\", \"exclude_host\": \"None\", \"max_len\": \"None\", \"min_len\": \"0\", \"min_percent_identity\": \"90\", \"min_read_qual\": \"None\"}"
+  ],
+  "non_bacterial_reads_total_usable": 641,
+  "bacterial_reads_total_usable": 1857103,
+  "usable_low_reads_under_10000": [
+    "C8",
+    "C12",
+    "C24",
+    "C30"
+  ],
+  "usable": 31,
   "failed": [
     "C19",
     "C21",
     "C22",
     "C31",
     "C32",
+    "C42",
     "C44"
   ],
   "duplicates": {
