@@ -211,7 +211,7 @@ Pipeline Steps 3a and 6.
 | Aminoglycosides | 64 | 0.0 |
 | Carbapenems | 64 | 0.0 |
 
-- **Main signal:** 15 of 17 Enterobacterales isolates are NS to cefotaxime and/or ceftazidime, while all 9 tested on cefepime are S and all Gram-negative carbapenem results are S (62/62). This pattern fits AmpC (chromosomal in *Enterobacter*, *Citrobacter*, *K. aerogenes*, *Morganella*) or ESBL production; it cannot be confirmed without phenotypic ESBL/AmpC tests.
+- **Main signal:** 15 of 17 Enterobacterales isolates are NS to cefotaxime and/or ceftazidime, while all 9 tested on cefepime are S and all Gram-negative carbapenem results are S (64/64). This pattern fits AmpC (chromosomal in *Enterobacter*, *Citrobacter*, *K. aerogenes*, *Morganella*) or ESBL production; it cannot be confirmed without phenotypic ESBL/AmpC tests.
 - Gram-positive categories have ≤ 6 tests each except glycopeptides (31), phenicols (28) and extended-spectrum cephalosporins (28, all S); percentages on ≤ 6 tests are not interpretable.
 
 **Patient level**
