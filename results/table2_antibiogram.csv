@@ -1,0 +1,97 @@
+group,drug,drug_class,tested,non_susceptible,pct_ns,expected_resistance_results_excluded,all_expected_resistant
+Enterobacterales,Amoxicillin-clavulanate,Beta-lactam/beta-lactamase inhibitor,6,2,33.3,10,False
+Enterobacterales,Cefepime-enmetazobactam,Beta-lactam/beta-lactamase inhibitor,6,0,0.0,0,False
+Enterobacterales,Cefoperazone-sulbactam,Beta-lactam/beta-lactamase inhibitor,3,0,0.0,0,False
+Enterobacterales,Piperacillin-tazobactam,Beta-lactam/beta-lactamase inhibitor,17,0,0.0,0,False
+Enterobacterales,Cefotaxime,Cephalosporins (3rd gen),16,13,81.2,0,False
+Enterobacterales,Cefpodoxime,Cephalosporins (3rd gen),1,0,0.0,0,False
+Enterobacterales,Ceftazidime,Cephalosporins (3rd gen),17,15,88.2,0,False
+Enterobacterales,Cefepime,Cephalosporins (4th gen),9,0,0.0,0,False
+Enterobacterales,Aztreonam,Monobactams,1,0,0.0,0,False
+Enterobacterales,Ertapenem,Carbapenems,14,0,0.0,0,False
+Enterobacterales,Imipenem,Carbapenems,6,0,0.0,0,False
+Enterobacterales,Meropenem,Carbapenems,14,0,0.0,0,False
+Enterobacterales,Amikacin,Aminoglycosides,17,0,0.0,0,False
+Enterobacterales,Gentamicin,Aminoglycosides,14,0,0.0,0,False
+Enterobacterales,Levofloxacin,Fluoroquinolones,17,2,11.8,0,False
+Enterobacterales,Trimethoprim-sulfamethoxazole,Folate pathway inhibitors,17,1,5.9,0,False
+Enterobacterales,Chloramphenicol,Phenicols,17,3,17.6,0,False
+Enterobacterales,Minocycline,Tetracyclines,14,1,7.1,0,False
+Pseudomonas spp.,Cefepime-enmetazobactam,Beta-lactam/beta-lactamase inhibitor,1,0,0.0,0,False
+Pseudomonas spp.,Cefoperazone-sulbactam,Beta-lactam/beta-lactamase inhibitor,12,0,0.0,0,False
+Pseudomonas spp.,Piperacillin-tazobactam,Beta-lactam/beta-lactamase inhibitor,13,0,0.0,0,False
+Pseudomonas spp.,Cefotaxime,Cephalosporins (3rd gen),0,0,,1,True
+Pseudomonas spp.,Ceftazidime,Cephalosporins (3rd gen),16,1,6.2,0,False
+Pseudomonas spp.,Cefepime,Cephalosporins (4th gen),11,0,0.0,0,False
+Pseudomonas spp.,Aztreonam,Monobactams,12,3,25.0,0,False
+Pseudomonas spp.,Imipenem,Carbapenems,13,0,0.0,0,False
+Pseudomonas spp.,Meropenem,Carbapenems,13,0,0.0,0,False
+Pseudomonas spp.,Amikacin,Aminoglycosides,13,0,0.0,0,False
+Pseudomonas spp.,Netilmicin,Aminoglycosides,2,0,0.0,0,False
+Pseudomonas spp.,Tobramycin,Aminoglycosides,14,0,0.0,0,False
+Pseudomonas spp.,Levofloxacin,Fluoroquinolones,15,0,0.0,0,False
+Pseudomonas spp.,Trimethoprim-sulfamethoxazole,Folate pathway inhibitors,2,0,0.0,0,False
+Pseudomonas spp.,Minocycline,Tetracyclines,0,0,,1,True
+Pseudomonas spp.,Tetracycline,Tetracyclines,1,0,0.0,1,False
+Pseudomonas spp.,Vancomycin,Glycopeptides,0,0,,1,True
+Acinetobacter spp.,Cefoperazone-sulbactam,Beta-lactam/beta-lactamase inhibitor,1,0,0.0,0,False
+Acinetobacter spp.,Piperacillin-tazobactam,Beta-lactam/beta-lactamase inhibitor,1,0,0.0,0,False
+Acinetobacter spp.,Ceftazidime,Cephalosporins (3rd gen),1,0,0.0,0,False
+Acinetobacter spp.,Cefepime,Cephalosporins (4th gen),1,0,0.0,0,False
+Acinetobacter spp.,Aztreonam,Monobactams,0,0,,1,True
+Acinetobacter spp.,Imipenem,Carbapenems,1,0,0.0,0,False
+Acinetobacter spp.,Meropenem,Carbapenems,1,0,0.0,0,False
+Acinetobacter spp.,Amikacin,Aminoglycosides,1,0,0.0,0,False
+Acinetobacter spp.,Tobramycin,Aminoglycosides,1,0,0.0,0,False
+Acinetobacter spp.,Levofloxacin,Fluoroquinolones,1,0,0.0,0,False
+Acinetobacter spp.,Trimethoprim-sulfamethoxazole,Folate pathway inhibitors,1,0,0.0,0,False
+Acinetobacter spp.,Minocycline,Tetracyclines,1,0,0.0,0,False
+Other Gram-negative,Amoxicillin-clavulanate,Beta-lactam/beta-lactamase inhibitor,2,0,0.0,0,False
+Other Gram-negative,Cefoperazone-sulbactam,Beta-lactam/beta-lactamase inhibitor,1,0,0.0,0,False
+Other Gram-negative,Piperacillin-tazobactam,Beta-lactam/beta-lactamase inhibitor,2,0,0.0,0,False
+Other Gram-negative,Cefotaxime,Cephalosporins (3rd gen),1,1,100.0,0,False
+Other Gram-negative,Ceftazidime,Cephalosporins (3rd gen),2,1,50.0,0,False
+Other Gram-negative,Cefepime,Cephalosporins (4th gen),1,0,0.0,0,False
+Other Gram-negative,Imipenem,Carbapenems,1,0,0.0,0,False
+Other Gram-negative,Meropenem,Carbapenems,1,0,0.0,0,False
+Other Gram-negative,Amikacin,Aminoglycosides,2,0,0.0,0,False
+Other Gram-negative,Ciprofloxacin,Fluoroquinolones,1,0,0.0,0,False
+Other Gram-negative,Levofloxacin,Fluoroquinolones,2,0,0.0,0,False
+Other Gram-negative,Trimethoprim-sulfamethoxazole,Folate pathway inhibitors,1,0,0.0,0,False
+Other Gram-negative,Chloramphenicol,Phenicols,1,0,0.0,0,False
+Other Gram-negative,Tetracycline,Tetracyclines,1,0,0.0,0,False
+Other Gram-negative,Azithromycin,Macrolides,1,1,100.0,0,False
+Staphylococcus spp.,Cefoxitin,Cephamycins,4,2,50.0,0,False
+Staphylococcus spp.,Levofloxacin,Fluoroquinolones,2,2,100.0,0,False
+Staphylococcus spp.,Trimethoprim-sulfamethoxazole,Folate pathway inhibitors,4,0,0.0,0,False
+Staphylococcus spp.,Chloramphenicol,Phenicols,4,0,0.0,0,False
+Staphylococcus spp.,Minocycline,Tetracyclines,2,0,0.0,0,False
+Staphylococcus spp.,Tigecycline,Glycylcyclines,4,2,50.0,0,False
+Staphylococcus spp.,Erythromycin,Macrolides,4,3,75.0,0,False
+Staphylococcus spp.,Clindamycin,Lincosamides,4,2,50.0,0,False
+Staphylococcus spp.,Linezolid,Oxazolidinones,4,0,0.0,0,False
+Enterococcus spp.,Ampicillin,Penicillins,2,0,0.0,0,False
+Enterococcus spp.,Levofloxacin,Fluoroquinolones,2,1,50.0,0,False
+Enterococcus spp.,Chloramphenicol,Phenicols,2,0,0.0,0,False
+Enterococcus spp.,Minocycline,Tetracyclines,2,1,50.0,0,False
+Enterococcus spp.,Tetracycline,Tetracyclines,2,1,50.0,0,False
+Enterococcus spp.,Teicoplanin,Glycopeptides,2,0,0.0,0,False
+Enterococcus spp.,Vancomycin,Glycopeptides,2,0,0.0,0,False
+Enterococcus spp.,Linezolid,Oxazolidinones,2,0,0.0,0,False
+Oral streptococci,Penicillin,Penicillins,1,0,0.0,0,False
+Oral streptococci,Cefepime-enmetazobactam,Beta-lactam/beta-lactamase inhibitor,2,0,0.0,0,False
+Oral streptococci,Cefoperazone-sulbactam,Beta-lactam/beta-lactamase inhibitor,1,0,0.0,0,False
+Oral streptococci,Piperacillin-tazobactam,Beta-lactam/beta-lactamase inhibitor,1,0,0.0,0,False
+Oral streptococci,Cefotaxime,Cephalosporins (3rd gen),27,0,0.0,0,False
+Oral streptococci,Ceftazidime,Cephalosporins (3rd gen),0,0,,1,True
+Oral streptococci,Cefepime,Cephalosporins (4th gen),1,0,0.0,0,False
+Oral streptococci,Aztreonam,Monobactams,0,0,,1,True
+Oral streptococci,Imipenem,Carbapenems,1,0,0.0,0,False
+Oral streptococci,Meropenem,Carbapenems,1,0,0.0,0,False
+Oral streptococci,Amikacin,Aminoglycosides,0,0,,1,True
+Oral streptococci,Tobramycin,Aminoglycosides,0,0,,1,True
+Oral streptococci,Levofloxacin,Fluoroquinolones,1,0,0.0,0,False
+Oral streptococci,Chloramphenicol,Phenicols,22,0,0.0,0,False
+Oral streptococci,Erythromycin,Macrolides,1,0,0.0,0,False
+Oral streptococci,Teicoplanin,Glycopeptides,1,1,100.0,0,False
+Oral streptococci,Vancomycin,Glycopeptides,26,0,0.0,0,False

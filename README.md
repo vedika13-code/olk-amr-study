@@ -18,6 +18,7 @@ This repository holds **code, configuration and aggregate results only**. Patien
 config/   drug → class map, organism name map, EUCAST expected resistance (no patient data)
 src/      one script per pipeline step, run in order
 reports/  aggregate QC / results per step (JSON, no patient-level rows)
+results/  paper tables and figures (aggregate only)
 data/     local only — raw/, processed/, derived/
 ```
 
@@ -41,4 +42,5 @@ python src/03_extract_healthy_cohort.py
 python src/04_lesion_vs_healthy.py
 python src/05_culture_vs_sequencing.py
 python src/06_amr_features.py
+python src/07_part_a_tables.py
 ```

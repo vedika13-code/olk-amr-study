@@ -1,0 +1,29 @@
+group,organism,isolates,pct_of_bacterial_isolates,patients,isolates_with_susceptibility_results
+Enterobacterales,Enterobacter sp.,5,5.7,5,5
+Enterobacterales,Klebsiella sp.,4,4.5,4,4
+Enterobacterales,Citrobacter freundii,2,2.3,2,2
+Enterobacterales,Morganella morganii,2,2.3,2,2
+Enterobacterales,Enterobacter kobei,1,1.1,1,1
+Enterobacterales,Escherichia coli,1,1.1,1,1
+Enterobacterales,Klebsiella aerogenes,1,1.1,1,1
+Enterobacterales,Proteus vulgaris,1,1.1,1,1
+Pseudomonas spp.,Pseudomonas aeruginosa,15,17.0,15,14
+Pseudomonas spp.,Pseudomonas fluorescens,1,1.1,1,1
+Pseudomonas spp.,Pseudomonas fragi,1,1.1,1,1
+Acinetobacter spp.,Acinetobacter baumannii,1,1.1,1,1
+Acinetobacter spp.,Acinetobacter sp.,1,1.1,1,0
+Other Gram-negative,Neisseria flava/perflava/subflava,4,4.5,4,1
+Other Gram-negative,Gram-negative bacillus (unidentified),1,1.1,1,0
+Other Gram-negative,Moraxella osloensis,1,1.1,1,1
+Other Gram-negative,Non-fermenting Gram-negative bacillus (unidentified),1,1.1,1,1
+Staphylococcus spp.,Coagulase-negative Staphylococcus,2,2.3,2,2
+Staphylococcus spp.,Staphylococcus aureus,2,2.3,2,2
+Enterococcus spp.,Enterococcus sp.,3,3.4,3,2
+Oral streptococci,Streptococcus mitis/oralis,21,23.9,21,21
+Oral streptococci,Viridans (alpha-haemolytic) Streptococcus,6,6.8,6,5
+Oral streptococci,Streptococcus parasanguinis,2,2.3,2,1
+Oral streptococci,Streptococcus anginosus,1,1.1,1,1
+Anaerobes,Parvimonas micra,1,1.1,1,0
+Organism not assignable,Unlabelled (results without an organism name),5,5.7,4,3
+Organism not assignable,Enterobacter cloacae + Streptococcus dysgalactiae (mixed),1,1.1,1,1
+Organism not assignable,Unidentified (placeholder in sheet),1,1.1,1,1

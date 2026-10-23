@@ -322,3 +322,18 @@ The laboratory and supervisor could not supply the following. Each is handled so
 | 5 | C28 report is a copy of C25; reports for July barcodes 08 and 17 missing | Sequencing | Excluded / unavailable |
 | 6 | Possible transposed growth labels C7 / C14 | Clinical sheet | Noted; unverifiable |
 | 7 | No negative controls documented; general genome database used for 16S | Sequencing | Limitation |
+
+---
+
+## Step 7 — Part A tables and Figure 1 (2026-10-23) → `src/07_part_a_tables.py`
+
+**Method:** organism table from all bacterial isolates; antibiogram as % non-susceptible (R or I) per organism group × drug. Expected resistance excluded (EUCAST v1.2), laboratory calls as reported, isolates with uncertain identity excluded. Heatmap shows only organism groups and drugs with ≥ 5 isolates tested; percentages are hidden for cells with < 5.
+
+**Results** (`results/`, `reports/07_part_a.json`)
+- Table 1: 88 bacterial isolates. Oral streptococci 30, *Pseudomonas* 17, Enterobacterales 17, other Gram-negative 7, not assignable 7, staphylococci 4, enterococci 3, *Acinetobacter* 2, anaerobes 1. Plus 4 fungal isolates from 4 patients.
+- Heatmap groups: Enterobacterales (17 tested), *Pseudomonas* (16), oral streptococci (28); 19 drugs.
+- Enterobacterales: cefotaxime 81% NS (13/16), ceftazidime 88% (15/17); cefepime 0/9, meropenem 0/14, amikacin 0/17, gentamicin 0/14.
+- *Pseudomonas*: ceftazidime 1/16, aztreonam 3/12 (25%); piperacillin-tazobactam, meropenem, amikacin, levofloxacin and tobramycin all 0%.
+- Gram-negative aminoglycoside and carbapenem tests: 0 of 128 non-susceptible.
+
+**Decisions:** figure title states the finding; groups with < 5 tested isolates (*Acinetobacter*, other Gram-negative, staphylococci, enterococci) reported in Table 2 only. The paper will call this a pilot antibiogram, since guidance prefers ≥ 30 isolates per organism.

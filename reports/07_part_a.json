@@ -1,0 +1,73 @@
+{
+  "bacterial_isolates": 88,
+  "fungal_isolates": 4,
+  "fungal_patients": 4,
+  "isolates_by_group": {
+    "Enterobacterales": 17,
+    "Pseudomonas spp.": 17,
+    "Acinetobacter spp.": 2,
+    "Other Gram-negative": 7,
+    "Staphylococcus spp.": 4,
+    "Enterococcus spp.": 3,
+    "Oral streptococci": 30,
+    "Anaerobes": 1,
+    "Organism not assignable": 7
+  },
+  "isolates_in_antibiogram_by_group": {
+    "Enterobacterales": 17,
+    "Pseudomonas spp.": 16,
+    "Oral streptococci": 28
+  },
+  "heatmap_drugs": 19,
+  "min_n_for_percentage": 5,
+  "key_cells": {
+    "Enterobacterales|Cefotaxime": {
+      "tested": 16,
+      "pct_ns": 81.2
+    },
+    "Enterobacterales|Ceftazidime": {
+      "tested": 17,
+      "pct_ns": 88.2
+    },
+    "Enterobacterales|Cefepime": {
+      "tested": 9,
+      "pct_ns": 0.0
+    },
+    "Enterobacterales|Meropenem": {
+      "tested": 14,
+      "pct_ns": 0.0
+    },
+    "Enterobacterales|Amikacin": {
+      "tested": 17,
+      "pct_ns": 0.0
+    },
+    "Enterobacterales|Gentamicin": {
+      "tested": 14,
+      "pct_ns": 0.0
+    },
+    "Pseudomonas spp.|Ceftazidime": {
+      "tested": 16,
+      "pct_ns": 6.2
+    },
+    "Pseudomonas spp.|Piperacillin-tazobactam": {
+      "tested": 13,
+      "pct_ns": 0.0
+    },
+    "Pseudomonas spp.|Meropenem": {
+      "tested": 13,
+      "pct_ns": 0.0
+    },
+    "Pseudomonas spp.|Amikacin": {
+      "tested": 13,
+      "pct_ns": 0.0
+    },
+    "Pseudomonas spp.|Levofloxacin": {
+      "tested": 15,
+      "pct_ns": 0.0
+    },
+    "Pseudomonas spp.|Aztreonam": {
+      "tested": 12,
+      "pct_ns": 25.0
+    }
+  }
+}

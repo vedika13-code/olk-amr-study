@@ -18,7 +18,7 @@ The scripts turn these into clean, linked, checked tables, so that the paper's t
 
 | Paper part | Question | Main scripts it relies on |
 |---|---|---|
-| **A** (n = 60) | Which bacteria grow on the lesions, and which antibiotics still work? | 01, 06 |
+| **A** (n = 60) | Which bacteria grow on the lesions, and which antibiotics still work? | 01, 06, 07 |
 | **B** (n = 31) | What does sequencing show, and does it agree with culture? | 02, 03, 04, 05 |
 | **C** (n = 18) | Do resistance or community features differ between malignant and non-malignant lesions? | everything, via `linkage.py` |
 
@@ -39,7 +39,7 @@ linkage.py ─ used by 05 and 06 to know which antibiogram record, clinical reco
              sequencing sample belong to the same patient
 ```
 
-Run order: `01 → 02 → 03 → 04 → 05 → 06`. Each script reads only files produced by earlier ones, plus the raw data and `config/`.
+Run order: `01 → 02 → 03 → 04 → 05 → 06 → 07`. Each script reads only files produced by earlier ones, plus the raw data and `config/`.
 
 ---
 
@@ -333,6 +333,48 @@ Found by sequencing but not by culture (≥ 10% of reads): C18 *Enterococcus* 44
 
 ---
 
+## `src/07_part_a_tables.py` — Part A results: organism table, antibiogram, heatmap
+
+This is the first script that produces **paper results** rather than preparing data. It builds Part A's two tables and its figure.
+
+### What it does
+1. **Table 1 — organisms isolated.** Every bacterial isolate from the 60 antibiogram records, grouped clinically: Enterobacterales, *Pseudomonas*, *Acinetobacter*, other Gram-negatives, staphylococci, enterococci, oral streptococci, anaerobes, and "organism not assignable" (unlabelled, two-organism label, placeholder). For each organism it gives the number of isolates, % of all 88 bacterial isolates, number of patients, and how many have susceptibility results.
+2. **Table 2 — the antibiogram.** For each organism group × drug: isolates tested, number non-susceptible, % non-susceptible. It uses the same rules as step 6:
+   - natural (expected) resistance is excluded using EUCAST v1.2
+   - the lab's calls are used as reported
+   - isolates with uncertain identity are left out
+3. **Figure 1 — antibiogram heatmap.** Darker blue means a higher % of isolates the drug failed against. Each cell shows the % (bold) and the number tested (n). To stay readable and honest:
+   - **Only groups with at least 5 tested isolates are drawn:** Enterobacterales (17), *Pseudomonas* (16), oral streptococci (28). The rest stay in Table 2, because a percentage from 1–4 isolates means little.
+   - **Only drugs with at least 5 tested isolates in one of those groups get a column** (19 drugs).
+   - Cells with fewer than 5 tested show only "n=…" in grey. **ER** (hatched) marks natural resistance, which isn't counted. White means not tested.
+   - The colour scale is a single blue running from light to dark, so higher resistance always reads as darker, including in greyscale print.
+
+### What it produces (all aggregate — safe to commit)
+- `results/table1_organisms.csv`
+- `results/table2_antibiogram.csv`
+- `results/figure1_antibiogram.png` (300 dpi) and `.pdf` (vector, for the journal)
+- `reports/07_part_a.json`
+
+### Key results
+| Drug | Enterobacterales (n=17) | *Pseudomonas* (n=16) |
+|---|---|---|
+| Cefotaxime | **81%** non-susceptible (13/16) | expected resistance |
+| Ceftazidime | **88%** (15/17) | 6% (1/16) |
+| Cefepime | 0% (0/9) | 0% (0/11) |
+| Meropenem | 0% (0/14) | 0% (0/13) |
+| Amikacin | 0% (0/17) | 0% (0/13) |
+| Aztreonam | n=1 | 25% (3/12) |
+
+Across all Gram-negative isolates, **0 of 128** aminoglycoside and carbapenem tests were non-susceptible.
+
+### What it means for the research
+- **This is Part A's headline:** among Enterobacterales on these lesions, third-generation cephalosporins (cefotaxime, ceftazidime) mostly fail. Cefepime, carbapenems and aminoglycosides still work.
+- **The clinical message for antibiotic choice around biopsy or surgery:** a ceftriaxone-type cephalosporin would often fail against these organisms. The pattern (resistant to cefotaxime and ceftazidime, still susceptible to cefepime) is typical of AmpC enzymes, which *Enterobacter*, *Citrobacter*, *K. aerogenes* and *Morganella* carry naturally. ESBLs are the other possibility. The data has no confirmation tests, so the paper should describe the pattern, not name the enzyme.
+- ***Pseudomonas* isolates were largely susceptible,** apart from aztreonam (25%).
+- **The numbers are small:** standard guidance for a published antibiogram prefers at least 30 isolates per organism. The paper must call this a *pilot* antibiogram, and the n in each cell lets readers judge.
+
+---
+
 ## `reports/` — what's safe to share
 
 One JSON file per script, holding **only overall counts and summaries**: no ages, no record-level rows. They're committed to the repository so the results can be checked without the patient data. Every number in the LOG and in the paper framing doc can be traced to one of these files.
@@ -343,6 +385,8 @@ One JSON file per script, holding **only overall counts and summaries**: no ages
 |---|---|---|
 | `data/raw/` | The original spreadsheets and HTML reports | You (copied in) |
 | `data/processed/` | Clean tables per isolate, patient and sample | Scripts 01, 02, 03, 06 |
+
+And one folder that **is** committed: `results/` holds the paper's tables and figures (script 07 onwards), which are aggregate only.
 | `data/derived/` | Per-sample comparison tables | Script 05 |
 
 All of `data/` is excluded from git by `.gitignore`.
@@ -351,7 +395,6 @@ All of `data/` is excluded from git by `.gitignore`.
 
 ## What is not built yet
 
-These scripts prepare and check the data. The paper's results tables and figures are the next stage:
-- **Part A:** organism table; antibiogram heatmap (% non-susceptible by organism group and drug class)
+Scripts 01–06 prepare and check the data; script 07 builds Part A. Still to do:
 - **Part B:** stacked bar chart of the top genera per lesion; concordance table for the manuscript
 - **Part C:** clinical characteristics table; resistance and diversity by lesion type, with at most two pre-specified exploratory tests
