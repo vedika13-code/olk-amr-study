@@ -6,6 +6,8 @@ Antimicrobial resistance and microbial community disruption in oral leukoplakia 
 - **Part B (n = 31):** lesion bacterial communities from Nanopore 16S sequencing, with a 176-person healthy Indian cohort as context
 - **Part C (n = 18):** exploratory link to malignancy in patients with clinical, antibiogram and sequencing data
 
+All results and findings in one place: [RESULTS.md](RESULTS.md).
+
 Every step, with its inputs, decisions and results, is recorded in [LOG.md](LOG.md). What each script and config file does, and what it means for the research, is explained in [SCRIPTS.md](SCRIPTS.md).
 
 ## Data confidentiality
