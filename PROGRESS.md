@@ -78,7 +78,7 @@ Libraries: pandas, NumPy, SciPy, matplotlib (`requirements.txt`).
 ## 6. Writing
 
 - Paper framing and critical review of the study design: done.
-- Manuscript Methods and Results: drafted. Some details (protocol, ethics, software versions) are awaiting confirmation.
+- Full manuscript draft (title, abstract, Introduction, Methods, Results, Discussion, Conclusion, declarations, references): done. Details marked in [square brackets] (institution, dates, protocol, ethics, funding, authorship, software versions) await the supervisor and lab.
 
 ## 7. Data governance
 
@@ -96,6 +96,6 @@ Comments and questions on any decision are welcome; the data-quality register an
 
 - [ ] Confirm flagged data-entry issues with the microbiology lab
 - [ ] Confirm sequencing protocol details (kit, controls) and lab testing guidelines
-- [ ] Finalise Introduction and Discussion
+- [x] Draft Introduction and Discussion
 - [ ] Supervisor review, ethics and authorship confirmation
 - [ ] Target journal selection and submission

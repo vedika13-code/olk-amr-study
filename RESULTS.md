@@ -13,7 +13,7 @@ Summary of every result produced by the pipeline (steps 01–09), with the findi
 
 ## Key findings at a glance
 
-1. **Gut-type Gram-negatives on oral lesions resist common cephalosporins.** Enterobacterales were non-susceptible to cefotaxime in 13/16 (81%) and ceftazidime in 15/17 (88%) isolates, a pattern consistent with ESBL production.
+1. **Gut-type Gram-negatives on oral lesions resist common cephalosporins.** Enterobacterales were non-susceptible to cefotaxime in 13/16 (81%) and ceftazidime in 15/17 (88%) isolates, while cefepime stayed active (0/9 NS). Most of these isolates (11/17) are genera with chromosomal AmpC (*Enterobacter*, *Citrobacter freundii*, *Morganella morganii*, *Klebsiella aerogenes*), so the pattern fits derepressed AmpC as well as ESBL; no confirmatory test was done.
 2. **Last-line drugs still work.** Every Gram-negative isolate tested was susceptible to carbapenems (0/64 NS) and aminoglycosides (0/64 NS). Enterobacterales were also susceptible to cefepime (0/9 NS) and piperacillin-tazobactam (0/17 NS).
 3. **MDR is uncommon:** 6/70 assessable isolates (8.6%), or 4/66 (6.1%) when isolates with an uncertain organism name are excluded. All MDR isolates with a known group were non-oral organisms; none were oral commensals (0/24).
 4. **About half the cultured isolates are not normal mouth bacteria:** 45 of 88 bacterial isolates were non-oral organisms, mainly *Pseudomonas* and Enterobacterales.
