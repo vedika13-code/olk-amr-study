@@ -1,0 +1,7 @@
+analysis,isolates,n,median_pct_reads,q1,q3,detected_ge_1pct,not_detected,dominant_in_sample
+Primary (genus level),Resistant to >= 1 agent,9,0.0,0.0,1.35,3,5,1
+Primary (genus level),Fully susceptible,21,25.11,0.01,38.12,13,5,10
+Enterobacterales pooled,Resistant to >= 1 agent,9,0.0,0.0,4.94,4,5,2
+Enterobacterales pooled,Fully susceptible,21,25.11,0.01,38.12,13,5,10
+>= 3 agents tested,Resistant to >= 1 agent,8,0.0,0.0,0.54,2,5,0
+>= 3 agents tested,Fully susceptible,20,24.69,0.01,38.18,12,5,10

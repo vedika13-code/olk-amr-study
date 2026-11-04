@@ -369,3 +369,20 @@ The laboratory and supervisor could not supply the following. Each is handled so
 **Decisions:** both pre-specified tests reported as specified; no further tests run. The diversity and non-oral patterns are reported descriptively as hypotheses for a larger study. No confounder adjustment (data too incomplete).
 
 **Also in this step:** scripts 07 and 08 now write PDFs without a creation timestamp, so re-running them no longer changes the PDF files.
+
+---
+
+## Step 10 — Resistance within the lesion community (2026-11-04) → `src/10_resistance_in_community.py`
+
+**Why:** a novelty check found one earlier study (Zeng et al. 2022, China) that cultured, tested susceptibility and sequenced the same oral cancer lesions, but analysed the two separately. Linking each resistant isolate to its abundance in the same lesion's sequencing is what our paired design adds.
+
+**Method:** identified isolates with susceptibility results and a usable sequencing sample (30 isolates, 24 lesions). Resistant = non-susceptible to ≥ 1 agent after removing expected resistance. Abundance = the genus's % of bacterial reads in that lesion; detected = ≥ 1% (step-5 rule); dominant = largest genus. One exploratory Mann–Whitney test with rank-biserial r. Sensitivity: Enterobacterales pooled; isolates with < 3 agents tested excluded (step-9 rule).
+
+**Results** (`results/table6_resistance_in_community.csv`, `reports/10_resistance_in_community.json`)
+- Resistant isolates (n = 9): median 0.0% of reads (IQR 0.0–1.4); 3 detected at ≥ 1%, 5 not detected, 1 dominant.
+- Fully susceptible isolates (n = 21): median 25.1% (0.0–38.1); 13 detected, 5 not detected, 10 dominant.
+- Mann–Whitney p = 0.069, r = 0.42. Excluding < 3 agents tested: 0/8 resistant vs 10/20 susceptible dominant, p = 0.022, r = 0.56. Enterobacterales pooled: p = 0.22.
+- Of the 9 lesions with cultured resistance, the resistant genera were < 1% of reads in 6 and undetected in 5.
+
+**Decisions:** reported as exploratory and descriptive, with all three analyses, because the result depends on 9 isolates and on how Enterobacterales are counted. A first draft counted lesions without any resistance in the "0% of reads" total (20 of 24); corrected to the 9 lesions that grew a resistant isolate.
+

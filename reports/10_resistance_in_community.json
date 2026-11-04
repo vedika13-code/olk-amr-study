@@ -1,0 +1,113 @@
+{
+  "linked_isolates": 30,
+  "lesions": 24,
+  "resistant_isolates": 9,
+  "resistant_by_genus": {
+    "Klebsiella": 2,
+    "Pseudomonas": 2,
+    "Staphylococcus": 2,
+    "Enterobacter": 1,
+    "Moraxella": 1,
+    "Streptococcus": 1
+  },
+  "summary": [
+    {
+      "analysis": "Primary (genus level)",
+      "isolates": "Resistant to >= 1 agent",
+      "n": 9,
+      "median_pct_reads": 0.0,
+      "q1": 0.0,
+      "q3": 1.35,
+      "detected_ge_1pct": 3,
+      "not_detected": 5,
+      "dominant_in_sample": 1
+    },
+    {
+      "analysis": "Primary (genus level)",
+      "isolates": "Fully susceptible",
+      "n": 21,
+      "median_pct_reads": 25.11,
+      "q1": 0.01,
+      "q3": 38.12,
+      "detected_ge_1pct": 13,
+      "not_detected": 5,
+      "dominant_in_sample": 10
+    },
+    {
+      "analysis": "Enterobacterales pooled",
+      "isolates": "Resistant to >= 1 agent",
+      "n": 9,
+      "median_pct_reads": 0.0,
+      "q1": 0.0,
+      "q3": 4.94,
+      "detected_ge_1pct": 4,
+      "not_detected": 5,
+      "dominant_in_sample": 2
+    },
+    {
+      "analysis": "Enterobacterales pooled",
+      "isolates": "Fully susceptible",
+      "n": 21,
+      "median_pct_reads": 25.11,
+      "q1": 0.01,
+      "q3": 38.12,
+      "detected_ge_1pct": 13,
+      "not_detected": 5,
+      "dominant_in_sample": 10
+    },
+    {
+      "analysis": ">= 3 agents tested",
+      "isolates": "Resistant to >= 1 agent",
+      "n": 8,
+      "median_pct_reads": 0.0,
+      "q1": 0.0,
+      "q3": 0.54,
+      "detected_ge_1pct": 2,
+      "not_detected": 5,
+      "dominant_in_sample": 0
+    },
+    {
+      "analysis": ">= 3 agents tested",
+      "isolates": "Fully susceptible",
+      "n": 20,
+      "median_pct_reads": 24.69,
+      "q1": 0.01,
+      "q3": 38.18,
+      "detected_ge_1pct": 12,
+      "not_detected": 5,
+      "dominant_in_sample": 10
+    }
+  ],
+  "test_primary": {
+    "U": 54.5,
+    "p": 0.069,
+    "rank_biserial_r": 0.42,
+    "n_resistant": 9,
+    "n_susceptible": 21
+  },
+  "test_pooled": {
+    "U": 67.5,
+    "p": 0.222,
+    "rank_biserial_r": 0.29,
+    "n_resistant": 9,
+    "n_susceptible": 21
+  },
+  "test_min_agents": {
+    "U": 35.5,
+    "p": 0.022,
+    "rank_biserial_r": 0.56,
+    "n_resistant": 8,
+    "n_susceptible": 20
+  },
+  "lesions_with_cultured_resistance": 9,
+  "resistant_genera_share_of_reads_in_those_lesions": {
+    "median": 0.0,
+    "max": 68.61,
+    "lesions_zero": 5,
+    "lesions_below_1pct": 6
+  },
+  "resistant_isolates_dominant_samples": [
+    "C3"
+  ],
+  "note": "Exploratory and descriptive; small numbers. Abundance is relative (% of bacterial reads)."
+}

@@ -464,6 +464,38 @@ Across all Gram-negative isolates, **0 of 128** aminoglycoside and carbapenem te
 
 ---
 
+## `src/10_resistance_in_community.py` — where cultured resistance sits in the lesion community
+
+### What it does
+1. **Pairs each cultured isolate with the sequencing of the same lesion.** For every identified isolate with susceptibility results whose lesion also has usable sequencing (30 isolates from 24 lesions), it looks up how much of that lesion's sequencing reads belong to the isolate's genus.
+2. **Splits the isolates into two groups:** resistant (non-susceptible to at least one agent, after removing expected resistance) and fully susceptible.
+3. **Compares how abundant the two groups are in their lesions:** median share of reads, how many are detected by sequencing at ≥ 1% (the step-5 rule), how many are not detected at all, and how many are the lesion's dominant genus.
+4. **Runs one exploratory Mann–Whitney test,** with its effect size, and two sensitivity analyses: Enterobacterales pooled (16S cannot separate them), and isolates with fewer than 3 agents tested excluded (the same rule as step 9).
+
+### Why it matters for the paper
+Culture tells you which organisms are resistant but not whether they are a large or a tiny part of the community. Sequencing tells you the community but not resistance. Only a study that does both on the same lesion can ask: **would a sequencing-only study have seen the resistant organisms?** This is the element that distinguishes the paper from the closest earlier study (Zeng et al. 2022), which did both but analysed them separately.
+
+### What it produces
+- `results/table6_resistance_in_community.csv`, `reports/10_resistance_in_community.json`: aggregate.
+- `data/derived/resistance_in_community.csv`: one row per isolate, local only.
+
+### Key results
+| Isolates | n | Median % of reads (IQR) | Detected ≥ 1% | Not detected | Dominant genus of its lesion |
+|---|---|---|---|---|---|
+| Resistant to ≥ 1 agent | 9 | 0.0 (0.0–1.4) | 3 | 5 | 1 |
+| Fully susceptible | 21 | 25.1 (0.0–38.1) | 13 | 5 | 10 |
+
+- **Exploratory test:** p = 0.069, rank-biserial r = 0.42.
+- **Excluding isolates with fewer than 3 agents tested:** 0 of 8 resistant isolates dominated their lesion, against 10 of 20 susceptible ones; p = 0.022, r = 0.56. The one excluded isolate is the teicoplanin-only *S. mitis* result already flagged as a data-quality issue.
+- **Enterobacterales pooled:** p = 0.22. One resistant *Klebsiella* (7% of reads as a genus) sits in a lesion dominated by Enterobacterales as a whole.
+- **In 6 of the 9 lesions with cultured resistance,** the resistant genera made up less than 1% of reads; in 5 they were not detected at all.
+
+### What it means for the research
+- **On these lesions, resistance is mostly carried by minor community members.** A study that only sequenced would have missed most of the resistance that culture found, and a study that only cultured could not tell that these organisms are minor.
+- **The numbers are small** (9 resistant isolates) and the result depends on how Enterobacterales are counted, so the paper reports it as exploratory and descriptive, with all three analyses shown.
+
+---
+
 ## `reports/` — what's safe to share
 
 One JSON file per script, holding **only overall counts and summaries**: no ages, no record-level rows. They're committed to the repository so the results can be checked without the patient data. Every number in the LOG and in the paper framing doc can be traced to one of these files.
@@ -476,7 +508,7 @@ One JSON file per script, holding **only overall counts and summaries**: no ages
 | `data/processed/` | Clean tables per isolate, patient and sample | Scripts 01, 02, 03, 06 |
 
 And one folder that **is** committed: `results/` holds the paper's tables and figures (script 07 onwards), which are aggregate only.
-| `data/derived/` | Per-sample comparison tables | Script 05 |
+| `data/derived/` | Per-sample and per-isolate comparison tables | Scripts 05, 09, 10 |
 
 All of `data/` is excluded from git by `.gitignore`.
 
@@ -484,5 +516,5 @@ All of `data/` is excluded from git by `.gitignore`.
 
 ## What is not built yet
 
-Scripts 01–06 prepare and check the data; 07 builds Part A, 08 Part B and 09 Part C. Still to do:
+Scripts 01–06 prepare and check the data; 07 builds Part A, 08 Part B, 09 Part C, and 10 links resistance to community abundance. Still to do:
 - Assembling the tables and figures into the manuscript, and writing the methods and results text

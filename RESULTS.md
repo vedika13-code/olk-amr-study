@@ -249,6 +249,24 @@ Full table: [`results/table3_concordance.csv`](results/table3_concordance.csv).
 
 ---
 
+## 3b. Where cultured resistance sits in the lesion community (n = 30 isolates, 24 lesions)
+
+Each identified isolate with susceptibility results was paired with its genus's share of reads in the same lesion's 16S profile (`src/10_resistance_in_community.py`).
+
+| Isolates | n | Median % of reads (IQR) | Detected ≥ 1% | Not detected | Dominant in its lesion |
+|---|---|---|---|---|---|
+| Resistant to ≥ 1 agent | 9 | 0.0 (0.0–1.4) | 3 | 5 | 1 |
+| Fully susceptible | 21 | 25.1 (0.0–38.1) | 13 | 5 | 10 |
+
+- Exploratory Mann–Whitney p = 0.069 (rank-biserial r = 0.42); excluding isolates with < 3 agents tested, 0/8 resistant vs 10/20 susceptible isolates dominated their lesion (p = 0.022, r = 0.56); with Enterobacterales pooled, p = 0.22.
+- In 6 of the 9 lesions with cultured resistance, the resistant genera made up < 1% of reads (undetected in 5).
+
+**Interpretation:** resistance found by culture was mostly carried by minor or undetectable community members, so sequencing alone would have missed most of it. Exploratory: 9 resistant isolates, and sensitive to how Enterobacterales are counted.
+
+Full table: [`results/table6_resistance_in_community.csv`](results/table6_resistance_in_community.csv).
+
+---
+
 ## 4. Part C — link to malignancy (n = 18, exploratory)
 
 ### Cohort (Table 4)
@@ -348,4 +366,5 @@ Full table with CIs: [`results/table5_amr_microbiome.csv`](results/table5_amr_mi
 | [`results/table3_concordance.csv`](results/table3_concordance.csv) | Culture–sequencing agreement |
 | [`results/table4_clinical.csv`](results/table4_clinical.csv) | Part C clinical characteristics |
 | [`results/table5_amr_microbiome.csv`](results/table5_amr_microbiome.csv) | Part C resistance and microbiome measures |
-| `reports/01`–`09_*.json` | Per-step QC and headline numbers |
+| [`results/table6_resistance_in_community.csv`](results/table6_resistance_in_community.csv) | Abundance of resistant vs susceptible isolates in the same lesion's sequencing |
+| `reports/01`–`10_*.json` | Per-step QC and headline numbers |
